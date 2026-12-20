@@ -1,61 +1,153 @@
-<div class="menu-wrapper">
-  <button id="menu-btn">☰</button>
 
-  <div id="sidebar" class="sidebar">
+<div class="menu-wrapper">
+  <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+    <span class="menu-icon">☰</span>
+  </button>
+
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-heading">MENU</div>
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/about.html' | relative_url }}">About</a>
     <a href="{{ '/archives.html' | relative_url }}">Archives</a>
     <a href="{{ '/categories.html' | relative_url }}">월간리뷰</a>
     <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
-  </div>
+    <div class="sidebar-footer">Literature & Criticism</div>
+  </nav>
 </div>
 
 <style>
 .menu-wrapper {
-  position: fixed;
-  top: 15px;
-  left: 15px;
-  z-index: 9999;
+  position: fixed !important;
+  top: 50% !important;
+  left: 24px !important;
+  transform: translateY(-50%) !important;
+  z-index: 999999 !important;
 }
 
-#menu-btn {
-  width: 42px;
-  height: 42px;
-  font-size: 24px;
-  cursor: pointer;
-  border: none;
-  background: #222;
-  color: white;
-  border-radius: 6px;
+/* Circular menu button */
+.menu-wrapper #menu-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  min-height: 54px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #DED6CA !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  color: #38332E !important;
+  font-size: 21px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.09) !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
 }
 
-.sidebar {
-  position: absolute;
-  top: 50px;
-  left: 0;
-  width: 200px;
-  background: #222;
-  border-radius: 8px;
-
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
+.menu-wrapper #menu-btn:hover {
+  background: #38332E !important;
+  color: #FFFFFF !important;
+  transform: scale(1.08);
 }
 
-.sidebar.active {
-  opacity: 1;
-  visibility: visible;
+.menu-icon {
+  transition: transform 0.3s ease;
 }
 
-.sidebar a {
-  display: block;
-  color: white;
-  padding: 15px;
-  text-decoration: none;
+#menu-btn[aria-expanded="true"] .menu-icon {
+  transform: rotate(90deg);
 }
 
-.sidebar a:hover {
-  background: #333;
+/* Sidebar panel */
+.menu-wrapper #sidebar.sidebar {
+  position: absolute !important;
+  top: 50% !important;
+  left: 68px !important;
+  width: 220px !important;
+  box-sizing: border-box !important;
+  padding: 24px 22px !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+  color: #38332E !important;
+  border: 1px solid #E8E1D8 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10) !important;
+
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateX(-8px) translateY(-50%) !important;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
 }
 
+.menu-wrapper #sidebar.sidebar.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(0) translateY(-50%) !important;
+}
+
+.menu-wrapper .sidebar-heading {
+  font-family: 'Noto Serif KR', serif !important;
+  font-size: 11px !important;
+  letter-spacing: 0.22em !important;
+  color: #A18C73 !important;
+  padding-bottom: 13px !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px solid #EAE4DC !important;
+}
+
+.menu-wrapper #sidebar a {
+  display: block !important;
+  padding: 12px 0 !important;
+  color: #38332E !important;
+  font-family: 'Noto Serif KR', serif !important;
+  font-size: 15px !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid #F0ECE6 !important;
+  background: transparent !important;
+  transition: color 0.2s ease, padding-left 0.2s ease !important;
+}
+
+.menu-wrapper #sidebar a:hover {
+  color: #A17D55 !important;
+  padding-left: 5px !important;
+}
+
+.menu-wrapper .sidebar-footer {
+  margin-top: 20px !important;
+  font-family: 'Noto Serif KR', serif !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  color: #A69A8C !important;
+}
 </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const btn = document.getElementById("menu-btn");
+  const sidebar = document.getElementById("sidebar");
+
+  if (!btn || !sidebar) return;
+
+  btn.addEventListener("click", function () {
+    const isOpen = sidebar.classList.toggle("active");
+    btn.setAttribute("aria-expanded", isOpen);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".menu-wrapper")) {
+      sidebar.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      sidebar.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+});
+</script>

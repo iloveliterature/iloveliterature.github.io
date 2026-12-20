@@ -125,29 +125,41 @@
 </style>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const btn = document.getElementById("menu-btn");
-  const sidebar = document.getElementById("sidebar");
+(function () {
+  function initMenu() {
+    const btn = document.getElementById("menu-btn");
+    const sidebar = document.getElementById("sidebar");
 
-  if (!btn || !sidebar) return;
+    if (!btn || !sidebar || btn.dataset.initialized) return;
 
-  btn.addEventListener("click", function () {
-    const isOpen = sidebar.classList.toggle("active");
-    btn.setAttribute("aria-expanded", isOpen);
-  });
+    btn.dataset.initialized = "true";
 
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest(".menu-wrapper")) {
-      sidebar.classList.remove("active");
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
+    btn.addEventListener("click", function (event) {
+      event.stopPropagation();
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      sidebar.classList.remove("active");
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
-});
+      const isOpen = sidebar.classList.toggle("active");
+      btn.setAttribute("aria-expanded", isOpen);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".menu-wrapper")) {
+        sidebar.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        sidebar.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMenu);
+  } else {
+    initMenu();
+  }
+})();
 </script>

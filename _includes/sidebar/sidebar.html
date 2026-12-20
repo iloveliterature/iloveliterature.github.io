@@ -16,28 +16,44 @@
 <style>
 /* Floating circular button */
 .menu-wrapper {
-  position: fixed;
-  top: 50%;
-  left: 24px;
-  transform: translateY(-50%);
-  z-index: 9999;
+  position: fixed !important;
+  top: 50% !important;
+  left: 24px !important;
+  width: 54px !important;
+  height: 54px !important;
+  z-index: 99999 !important;
 }
 
 #menu-btn {
-  width: 52px;
-  height: 52px;
-  border: 1px solid rgba(60, 50, 40, 0.18);
-  border-radius: 50%;
-  background: rgba(250, 248, 243, 0.94);
-  color: #38332e;
-  font-size: 21px;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  min-height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 1px solid #D8CDBD !important;
+  border-radius: 50% !important;
+
+  background: #F5F0E6 !important;
+  color: #51483D !important;
+
+  font-size: 19px !important;
+  line-height: 1 !important;
+  box-shadow: 0 4px 18px rgba(50, 40, 30, 0.09) !important;
+
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  box-sizing: border-box !important;
 }
 
 #menu-btn:hover {

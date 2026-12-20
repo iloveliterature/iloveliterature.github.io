@@ -1,7 +1,15 @@
 ---
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
+:root {
+  color-scheme: light !important;
+}
 
+html,
+body {
+  background: #FAF8F3 !important;
+  color: #38332E !important;
+}
 // Default theme colors
 $theme-colors: (
   "coolblack": #090a0b,

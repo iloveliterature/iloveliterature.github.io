@@ -1,10 +1,15 @@
 
-<div class="menu-wrapper">
-  <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+<div class="menu-wrapper" id="floating-literature-menu">
+  <button
+    id="menu-btn"
+    type="button"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="sidebar">
     <span class="menu-icon">☰</span>
   </button>
 
-  <nav id="sidebar" class="sidebar">
+  <nav id="sidebar" class="sidebar" aria-hidden="true">
     <div class="sidebar-heading">MENU</div>
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/about.html' | relative_url }}">About</a>
@@ -16,143 +21,250 @@
 </div>
 
 <style>
-.menu-wrapper {
+/* =================================
+   FLOATING MENU
+================================= */
+
+#floating-literature-menu {
   position: fixed !important;
   top: 50% !important;
   left: 24px !important;
   transform: translateY(-50%) !important;
   z-index: 2147483647 !important;
+
+  width: 54px !important;
+  height: 54px !important;
+
   pointer-events: auto !important;
 }
 
-/* Circular menu button */
-.menu-wrapper #menu-btn {
+/* =================================
+   CIRCULAR BUTTON
+================================= */
+
+#floating-literature-menu #menu-btn {
   appearance: none !important;
   -webkit-appearance: none !important;
+
+  position: relative !important;
+  z-index: 2 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
   width: 54px !important;
   height: 54px !important;
   min-width: 54px !important;
   min-height: 54px !important;
+  max-width: 54px !important;
+  max-height: 54px !important;
+
   padding: 0 !important;
   margin: 0 !important;
+
   border: 1px solid #DED6CA !important;
   border-radius: 50% !important;
+
   background: #FFFFFF !important;
   color: #38332E !important;
+
   font-size: 21px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  line-height: 1 !important;
+
   box-shadow: 0 3px 16px rgba(0,0,0,0.09) !important;
+
   cursor: pointer !important;
-  transition: all 0.3s ease !important;
+  pointer-events: auto !important;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease !important;
 }
 
-.menu-wrapper #menu-btn:hover {
+#floating-literature-menu #menu-btn:hover {
   background: #38332E !important;
   color: #FFFFFF !important;
-  transform: scale(1.08);
+  transform: scale(1.08) !important;
 }
 
-.menu-icon {
-  transition: transform 0.3s ease;
+#floating-literature-menu .menu-icon {
+  display: block !important;
+  transition: transform 0.3s ease !important;
 }
 
-#menu-btn[aria-expanded="true"] .menu-icon {
-  transform: rotate(90deg);
+#floating-literature-menu #menu-btn[aria-expanded="true"] .menu-icon {
+  transform: rotate(90deg) !important;
 }
 
-/* Sidebar panel */
-.menu-wrapper #sidebar.sidebar {
+/* =================================
+   SIDEBAR PANEL
+================================= */
+
+#floating-literature-menu #sidebar {
   position: absolute !important;
+
   top: 50% !important;
   left: 68px !important;
+
   width: 220px !important;
   box-sizing: border-box !important;
+
   padding: 24px 22px !important;
   margin: 0 !important;
+
   background: #FFFFFF !important;
   color: #38332E !important;
+
   border: 1px solid #E8E1D8 !important;
   border-radius: 4px !important;
+
   box-shadow: 0 8px 30px rgba(0,0,0,0.10) !important;
 
   opacity: 0 !important;
   visibility: hidden !important;
+  pointer-events: none !important;
+
   transform: translateX(-8px) translateY(-50%) !important;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease !important;
 }
 
-.menu-wrapper #sidebar.sidebar.active {
+#floating-literature-menu #sidebar.active {
   opacity: 1 !important;
   visibility: visible !important;
+  pointer-events: auto !important;
+
   transform: translateX(0) translateY(-50%) !important;
 }
 
-.menu-wrapper .sidebar-heading {
+/* =================================
+   SIDEBAR HEADING
+================================= */
+
+#floating-literature-menu .sidebar-heading {
   font-family: 'Noto Serif KR', serif !important;
   font-size: 11px !important;
+  font-weight: 500 !important;
   letter-spacing: 0.22em !important;
+
   color: #A18C73 !important;
+
   padding-bottom: 13px !important;
   margin-bottom: 10px !important;
+
   border-bottom: 1px solid #EAE4DC !important;
 }
 
-.menu-wrapper #sidebar a {
+/* =================================
+   SIDEBAR LINKS
+================================= */
+
+#floating-literature-menu #sidebar a {
   display: block !important;
+
   padding: 12px 0 !important;
+  margin: 0 !important;
+
   color: #38332E !important;
+
   font-family: 'Noto Serif KR', serif !important;
   font-size: 15px !important;
+  font-weight: 400 !important;
+
   text-decoration: none !important;
+
+  border: none !important;
   border-bottom: 1px solid #F0ECE6 !important;
+
   background: transparent !important;
-  transition: color 0.2s ease, padding-left 0.2s ease !important;
+
+  transition:
+    color 0.2s ease,
+    padding-left 0.2s ease !important;
 }
 
-.menu-wrapper #sidebar a:hover {
+#floating-literature-menu #sidebar a:hover {
   color: #A17D55 !important;
   padding-left: 5px !important;
 }
 
-.menu-wrapper .sidebar-footer {
+/* =================================
+   FOOTER
+================================= */
+
+#floating-literature-menu .sidebar-footer {
   margin-top: 20px !important;
+
   font-family: 'Noto Serif KR', serif !important;
   font-size: 10px !important;
   letter-spacing: 0.08em !important;
+
   color: #A69A8C !important;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  #floating-literature-menu {
+    left: 14px !important;
+  }
+
+  #floating-literature-menu #sidebar {
+    width: 200px !important;
+  }
 }
 </style>
 
 <script>
 (function () {
   function initMenu() {
+    const wrapper = document.getElementById("floating-literature-menu");
     const btn = document.getElementById("menu-btn");
     const sidebar = document.getElementById("sidebar");
 
-    if (!btn || !sidebar || btn.dataset.initialized) return;
+    if (!wrapper || !btn || !sidebar) return;
+    if (wrapper.dataset.initialized === "true") return;
 
-    btn.dataset.initialized = "true";
+    wrapper.dataset.initialized = "true";
 
-    btn.addEventListener("click", function (event) {
+    function closeMenu() {
+      sidebar.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+      sidebar.setAttribute("aria-hidden", "true");
+    }
+
+    function toggleMenu(event) {
+      event.preventDefault();
       event.stopPropagation();
 
       const isOpen = sidebar.classList.toggle("active");
-      btn.setAttribute("aria-expanded", isOpen);
+
+      btn.setAttribute("aria-expanded", String(isOpen));
+      sidebar.setAttribute("aria-hidden", String(!isOpen));
+    }
+
+    btn.addEventListener("click", toggleMenu);
+
+    wrapper.addEventListener("click", function (event) {
+      event.stopPropagation();
     });
 
     document.addEventListener("click", function (event) {
-      if (!event.target.closest(".menu-wrapper")) {
-        sidebar.classList.remove("active");
-        btn.setAttribute("aria-expanded", "false");
+      if (!wrapper.contains(event.target)) {
+        closeMenu();
       }
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
-        sidebar.classList.remove("active");
-        btn.setAttribute("aria-expanded", "false");
+        closeMenu();
       }
     });
   }

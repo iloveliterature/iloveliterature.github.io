@@ -1,63 +1,133 @@
-<div class="menu-wrapper">
-  <button id="menu-btn">☰</button>
 
-  <div id="sidebar" class="sidebar">
+<div class="menu-wrapper">
+  <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+    <span class="menu-icon">☰</span>
+  </button>
+
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar-heading">MENU</div>
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/about.html' | relative_url }}">About</a>
     <a href="{{ '/research.html' | relative_url }}">Research</a>
-  </div>
+    <div class="sidebar-footer">Literature & Criticism</div>
+  </nav>
 </div>
 
 <style>
+/* Floating circular button */
 .menu-wrapper {
   position: fixed;
-  top: 15px;
-  left: 15px;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
   z-index: 9999;
 }
 
 #menu-btn {
-  font-size: 24px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(60, 50, 40, 0.18);
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.94);
+  color: #38332e;
+  font-size: 21px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
 }
 
-  
-<style>
-.menu-wrapper {
-  position: fixed;
-  top: 15px;
-  left: 15px;
-  z-index: 9999;
+#menu-btn:hover {
+  background: #38332e;
+  color: #fff;
+  transform: scale(1.08);
 }
 
-#menu-btn {
-  font-size: 24px;
-  cursor: pointer;
+.menu-icon {
+  transition: transform 0.3s ease;
 }
 
+#menu-btn[aria-expanded="true"] .menu-icon {
+  transform: rotate(90deg);
+}
+
+/* Sidebar panel */
 .sidebar {
-  margin-top: 10px;
-  width: 200px;
-
-  background: #222;
-  border-radius: 8px;
+  position: absolute;
+  left: 68px;
+  top: 50%;
+  width: 210px;
+  padding: 24px 22px;
+  background: rgba(250, 248, 243, 0.97);
+  border: 1px solid rgba(60, 50, 40, 0.12);
+  border-radius: 5px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+  backdrop-filter: blur(12px);
 
   opacity: 0;
   visibility: hidden;
-
-  transition: 0.3s;
-}
-
-.sidebar a {
-  display: block;
-  color: white;
-  padding: 15px;
-  text-decoration: none;
+  transform: translate(12px, -50%);
+  transition: all 0.3s ease;
 }
 
 .sidebar.active {
   opacity: 1;
   visibility: visible;
+  transform: translate(0, -50%);
+}
+
+.sidebar-heading {
+  font-family: 'Georgia', serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #9b8873;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ded8cf;
+}
+
+.sidebar a {
+  display: block;
+  padding: 11px 0;
+  color: #38332e;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(60,50,40,0.07);
+  transition: all 0.2s ease;
+}
+
+.sidebar a:hover {
+  color: #a17c54;
+  padding-left: 7px;
+}
+
+.sidebar-footer {
+  margin-top: 18px;
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  font-style: italic;
+  color: #a69a8c;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .menu-wrapper {
+    left: 14px;
+  }
+
+  #menu-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .sidebar {
+    left: 58px;
+    width: 185px;
+  }
 }
 </style>
 
@@ -67,7 +137,22 @@ document.addEventListener("DOMContentLoaded", function () {
   const sidebar = document.getElementById("sidebar");
 
   btn.addEventListener("click", function () {
-    sidebar.classList.toggle("active");
+    const isOpen = sidebar.classList.toggle("active");
+    btn.setAttribute("aria-expanded", isOpen);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".menu-wrapper")) {
+      sidebar.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      sidebar.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
   });
 });
 </script>

@@ -1,276 +1,192 @@
 
 <div class="menu-wrapper" id="floating-literature-menu">
   <button
-  id="menu-btn"
-  type="button"
-  aria-label="Open menu"
-  aria-expanded="false"
-  aria-controls="sidebar"
-  onclick="alert('BUTTON WORKS!')">
-  <span class="menu-icon">☰</span>
-</button>
+    id="floating-menu-btn"
+    type="button"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="floating-menu-panel">
+    <span class="menu-icon">☰</span>
+  </button>
 
-  <nav id="sidebar" class="sidebar" aria-hidden="true">
+  <nav id="floating-menu-panel" aria-hidden="true">
     <div class="sidebar-heading">MENU</div>
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/about.html' | relative_url }}">About</a>
     <a href="{{ '/archives.html' | relative_url }}">Archives</a>
     <a href="{{ '/categories.html' | relative_url }}">월간리뷰</a>
     <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
-    <div class="sidebar-footer">Literature & Criticism</div>
+    <div class="sidebar-footer">Literature &amp; Criticism</div>
   </nav>
 </div>
 
 <style>
-/* =================================
-   FLOATING MENU
-================================= */
-
 #floating-literature-menu {
-  position: fixed !important;
-  top: 50% !important;
-  left: 24px !important;
-  transform: translateY(-50%) !important;
-  z-index: 2147483647 !important;
-
-  width: 54px !important;
-  height: 54px !important;
-
-  pointer-events: auto !important;
+  position: fixed;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  width: 54px;
+  height: 54px;
 }
 
-/* =================================
-   CIRCULAR BUTTON
-================================= */
-
-#floating-literature-menu #menu-btn {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-
-  position: relative !important;
-  z-index: 2 !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  width: 54px !important;
-  height: 54px !important;
-  min-width: 54px !important;
-  min-height: 54px !important;
-  max-width: 54px !important;
-  max-height: 54px !important;
-
-  padding: 0 !important;
-  margin: 0 !important;
-
-  border: 1px solid #DED6CA !important;
-  border-radius: 50% !important;
-
-  background: #FFFFFF !important;
-  color: #38332E !important;
-
-  font-size: 21px !important;
-  line-height: 1 !important;
-
-  box-shadow: 0 3px 16px rgba(0,0,0,0.09) !important;
-
-  cursor: pointer !important;
-  pointer-events: auto !important;
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease !important;
+#floating-menu-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #DED6CA;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #38332E;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.09);
+  transition: background 0.3s, color 0.3s, transform 0.3s;
 }
 
-#floating-literature-menu #menu-btn:hover {
-  background: #38332E !important;
-  color: #FFFFFF !important;
-  transform: scale(1.08) !important;
+#floating-menu-btn:hover {
+  background: #38332E;
+  color: #FFFFFF;
+  transform: scale(1.08);
 }
 
-#floating-literature-menu .menu-icon {
-  display: block !important;
-  transition: transform 0.3s ease !important;
+#floating-menu-btn .menu-icon {
+  transition: transform 0.3s;
 }
 
-#floating-literature-menu #menu-btn[aria-expanded="true"] .menu-icon {
-  transform: rotate(90deg) !important;
+#floating-menu-btn[aria-expanded="true"] .menu-icon {
+  transform: rotate(90deg);
 }
 
-/* =================================
-   SIDEBAR PANEL
-================================= */
-
-#floating-literature-menu #sidebar {
-  position: absolute !important;
-
-  top: 50% !important;
-  left: 68px !important;
-
-  width: 220px !important;
-  box-sizing: border-box !important;
-
-  padding: 24px 22px !important;
-  margin: 0 !important;
-
-  background: #FFFFFF !important;
-  color: #38332E !important;
-
-  border: 1px solid #E8E1D8 !important;
-  border-radius: 4px !important;
-
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10) !important;
-
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-
-  transform: translateX(-8px) translateY(-50%) !important;
-
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    visibility 0.3s ease !important;
+#floating-menu-panel {
+  position: absolute;
+  top: 50%;
+  left: 68px;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 24px 22px;
+  margin: 0;
+  background: #FFFFFF;
+  color: #38332E;
+  border: 1px solid #E8E1D8;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-8px, -50%);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
 }
 
-#floating-literature-menu #sidebar.active {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-
-  transform: translateX(0) translateY(-50%) !important;
+#floating-menu-panel.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, -50%);
 }
 
-/* =================================
-   SIDEBAR HEADING
-================================= */
-
-#floating-literature-menu .sidebar-heading {
-  font-family: 'Noto Serif KR', serif !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.22em !important;
-
-  color: #A18C73 !important;
-
-  padding-bottom: 13px !important;
-  margin-bottom: 10px !important;
-
-  border-bottom: 1px solid #EAE4DC !important;
+#floating-menu-panel .sidebar-heading {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #A18C73;
+  padding-bottom: 13px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #EAE4DC;
 }
 
-/* =================================
-   SIDEBAR LINKS
-================================= */
-
-#floating-literature-menu #sidebar a {
-  display: block !important;
-
-  padding: 12px 0 !important;
-  margin: 0 !important;
-
-  color: #38332E !important;
-
-  font-family: 'Noto Serif KR', serif !important;
-  font-size: 15px !important;
-  font-weight: 400 !important;
-
-  text-decoration: none !important;
-
-  border: none !important;
-  border-bottom: 1px solid #F0ECE6 !important;
-
-  background: transparent !important;
-
-  transition:
-    color 0.2s ease,
-    padding-left 0.2s ease !important;
+#floating-menu-panel a {
+  display: block;
+  padding: 12px 0;
+  color: #38332E;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid #F0ECE6;
+  background: transparent;
+  transition: color 0.2s, padding-left 0.2s;
 }
 
-#floating-literature-menu #sidebar a:hover {
-  color: #A17D55 !important;
-  padding-left: 5px !important;
+#floating-menu-panel a:hover {
+  color: #A17D55;
+  padding-left: 5px;
 }
 
-/* =================================
-   FOOTER
-================================= */
-
-#floating-literature-menu .sidebar-footer {
-  margin-top: 20px !important;
-
-  font-family: 'Noto Serif KR', serif !important;
-  font-size: 10px !important;
-  letter-spacing: 0.08em !important;
-
-  color: #A69A8C !important;
+#floating-menu-panel .sidebar-footer {
+  margin-top: 20px;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #A69A8C;
 }
-
-/* =================================
-   MOBILE
-================================= */
 
 @media (max-width: 768px) {
   #floating-literature-menu {
-    left: 14px !important;
+    left: 14px;
   }
 
-  #floating-literature-menu #sidebar {
-    width: 200px !important;
+  #floating-menu-panel {
+    width: 200px;
   }
 }
 </style>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const wrapper = document.getElementById("floating-literature-menu");
-  const btn = document.getElementById("menu-btn");
-  const sidebar = document.getElementById("sidebar");
+(function () {
+  function initFloatingMenu() {
+    const wrapper = document.getElementById("floating-literature-menu");
+    const btn = document.getElementById("floating-menu-btn");
+    const panel = document.getElementById("floating-menu-panel");
 
-  if (!wrapper || !btn || !sidebar) {
-    console.error("Menu elements not found");
-    return;
+    if (!wrapper || !btn || !panel) return;
+    if (wrapper.dataset.menuReady === "true") return;
+
+    wrapper.dataset.menuReady = "true";
+
+    function toggleMenu() {
+      const isOpen = panel.classList.toggle("active");
+
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      panel.setAttribute("aria-hidden", String(!isOpen));
+    }
+
+    function closeMenu() {
+      panel.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Open menu");
+      panel.setAttribute("aria-hidden", "true");
+    }
+
+    btn.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleMenu();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!wrapper.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
   }
 
-  // 기존 이벤트 중복 방지
-  if (wrapper.dataset.menuReady === "true") return;
-  wrapper.dataset.menuReady = "true";
-
-  function openMenu() {
-    sidebar.classList.add("active");
-    btn.setAttribute("aria-expanded", "true");
-    sidebar.setAttribute("aria-hidden", "false");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFloatingMenu);
+  } else {
+    initFloatingMenu();
   }
-
-  function closeMenu() {
-    sidebar.classList.remove("active");
-    btn.setAttribute("aria-expanded", "false");
-    sidebar.setAttribute("aria-hidden", "true");
-  }
-
-  btn.addEventListener("click", function (event) {
-    event.preventDefault();
-    event.stopPropagation();
-
-    if (sidebar.classList.contains("active")) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  document.addEventListener("click", function (event) {
-    if (!wrapper.contains(event.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-});
+})();
 </script>

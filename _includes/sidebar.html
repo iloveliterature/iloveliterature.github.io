@@ -224,56 +224,53 @@
 </style>
 
 <script>
-(function () {
-  function initMenu() {
-    const wrapper = document.getElementById("floating-literature-menu");
-    const btn = document.getElementById("menu-btn");
-    const sidebar = document.getElementById("sidebar");
+document.addEventListener("DOMContentLoaded", function () {
+  const wrapper = document.getElementById("floating-literature-menu");
+  const btn = document.getElementById("menu-btn");
+  const sidebar = document.getElementById("sidebar");
 
-    if (!wrapper || !btn || !sidebar) return;
-    if (wrapper.dataset.initialized === "true") return;
-
-    wrapper.dataset.initialized = "true";
-
-    function closeMenu() {
-      sidebar.classList.remove("active");
-      btn.setAttribute("aria-expanded", "false");
-      sidebar.setAttribute("aria-hidden", "true");
-    }
-
-    function toggleMenu(event) {
-      event.preventDefault();
-      event.stopPropagation();
-
-      const isOpen = sidebar.classList.toggle("active");
-
-      btn.setAttribute("aria-expanded", String(isOpen));
-      sidebar.setAttribute("aria-hidden", String(!isOpen));
-    }
-
-    btn.addEventListener("click", toggleMenu);
-
-    wrapper.addEventListener("click", function (event) {
-      event.stopPropagation();
-    });
-
-    document.addEventListener("click", function (event) {
-      if (!wrapper.contains(event.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
+  if (!wrapper || !btn || !sidebar) {
+    console.error("Menu elements not found");
+    return;
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initMenu);
-  } else {
-    initMenu();
+  // 기존 이벤트 중복 방지
+  if (wrapper.dataset.menuReady === "true") return;
+  wrapper.dataset.menuReady = "true";
+
+  function openMenu() {
+    sidebar.classList.add("active");
+    btn.setAttribute("aria-expanded", "true");
+    sidebar.setAttribute("aria-hidden", "false");
   }
-})();
+
+  function closeMenu() {
+    sidebar.classList.remove("active");
+    btn.setAttribute("aria-expanded", "false");
+    sidebar.setAttribute("aria-hidden", "true");
+  }
+
+  btn.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (sidebar.classList.contains("active")) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!wrapper.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+});
 </script>

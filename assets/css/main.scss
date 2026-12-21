@@ -621,3 +621,11 @@ a.post-tag {
     white-space: nowrap;
     transform: none !important;
 }
+
+#floating-controls-toggle .toggle-arrow {
+    display: inline-block;
+    font-size: 15px;
+    line-height: 1;
+    transform: none !important;
+    flex: 0 0 auto;
+}

@@ -101,4 +101,75 @@ $(document).ready(function () {
 });
 
 
+(function ($) {
+  function initSearchOverlay() {
+    var $button = $('.btn-search');
+    var $wrapper = $('.search-wrapper');
+    var $form = $('.search-form');
+    var $field = $('.search-field');
+
+    if (!$button.length || !$wrapper.length || !$form.length) {
+      return;
+    }
+
+    // Prevent duplicate event registration
+    $button.off('click.searchOverlay');
+
+    $button.on('click.searchOverlay', function (e) {
+      e.preventDefault();
+
+      $('body').addClass('search-overlay');
+      $wrapper.stop(true, true).show();
+
+      setTimeout(function () {
+        $form.addClass('active');
+        $field.trigger('focus');
+      }, 20);
+    });
+
+    $wrapper.find('.btn-close')
+      .off('click.searchOverlay')
+      .on('click.searchOverlay', function (e) {
+        e.preventDefault();
+
+        $('body').removeClass('search-overlay');
+        $form.removeClass('active');
+
+        setTimeout(function () {
+          $wrapper.hide();
+        }, 300);
+      });
+
+    $(document)
+      .off('keydown.searchOverlay')
+      .on('keydown.searchOverlay', function (e) {
+        if (e.key === 'Escape') {
+          $('body').removeClass('search-overlay');
+          $form.removeClass('active');
+
+          setTimeout(function () {
+            $wrapper.hide();
+          }, 300);
+        }
+      });
+
+    if (
+      $field.length &&
+      typeof $.fn.simpleJekyllSearch === 'function' &&
+      !$field.data('searchInitialized')
+    ) {
+      $field.simpleJekyllSearch({
+        jsonFile: '/search.json',
+        searchResults: '.search-wrapper .results',
+        limit: 10
+      });
+
+      $field.data('searchInitialized', true);
+    }
+  }
+
+  $(initSearchOverlay);
+})(jQuery);
+
+
 

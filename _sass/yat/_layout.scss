@@ -841,8 +841,14 @@ a:visited .post-badges .post-badge.badge-new {
 }
 
 @include media-query($on-palm) {
-    .page-segments .left-vsplit:before {
-        height: 1em;
-        vertical-align: middle;
+    .page-segments .post-meta {
+        white-space: nowrap;
+        display: block;
+    }
+
+    .page-segments .post-meta .left-vsplit {
+        white-space: nowrap;
     }
 }
+
+

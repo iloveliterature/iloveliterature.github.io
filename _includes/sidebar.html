@@ -1,11 +1,17 @@
 
-<div class="menu-wrapper" id="floating-literature-menu">
-  <button
-    id="floating-menu-btn"
-    type="button"
-    aria-label="Open menu"
-    aria-expanded="false"
-    aria-controls="floating-menu-panel">
+<div id="floating-literature-menu">
+
+  {% unless page.url == '/' %}
+  <button id="floating-back-btn" type="button" aria-label="Back">
+    ← Back
+  </button>
+  {% endunless %}
+
+  <button id="floating-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="floating-menu-panel">
     <span class="menu-icon">☰</span>
   </button>
 
@@ -18,6 +24,17 @@
     <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
     <div class="sidebar-footer">Literature &amp; Criticism</div>
   </nav>
+
+  {% if page.layout == 'post2' %}
+  <div id="reading-tools">
+    <div class="tools-heading">READING TOOLS</div>
+    <button id="font-decrease" type="button" aria-label="Decrease font size">A−</button>
+    <button id="font-increase" type="button" aria-label="Increase font size">A+</button>
+    <button id="highlight-selection" type="button">Highlight</button>
+    <button id="print-article" type="button">Print</button>
+  </div>
+  {% endif %}
+
 </div>
 
 <style>
@@ -27,38 +44,60 @@
   left: 24px;
   transform: translateY(-50%);
   z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   width: 54px;
-  height: 54px;
+}
+
+#floating-literature-menu button {
+  font-family: 'Noto Serif KR', serif;
+  cursor: pointer;
+}
+
+#floating-back-btn {
+  width: 76px;
+  padding: 7px 10px;
+  border: 1px solid #DED6CA;
+  border-radius: 20px;
+  background: #FFF;
+  color: #38332E;
+  font-size: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+  transition: .2s;
+}
+
+#floating-back-btn:hover {
+  background: #38332E;
+  color: #FFF;
 }
 
 #floating-menu-btn {
   appearance: none;
-  -webkit-appearance: none;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 54px;
   height: 54px;
   padding: 0;
-  margin: 0;
   border: 1px solid #DED6CA;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #FFF;
   color: #38332E;
   font-size: 21px;
-  cursor: pointer;
-  box-shadow: 0 3px 16px rgba(0,0,0,0.09);
-  transition: background 0.3s, color 0.3s, transform 0.3s;
+  box-shadow: 0 3px 16px rgba(0,0,0,.09);
+  transition: .3s;
 }
 
 #floating-menu-btn:hover {
   background: #38332E;
-  color: #FFFFFF;
+  color: #FFF;
   transform: scale(1.08);
 }
 
-#floating-menu-btn .menu-icon {
-  transition: transform 0.3s;
+.menu-icon {
+  transition: transform .3s;
 }
 
 #floating-menu-btn[aria-expanded="true"] .menu-icon {
@@ -72,31 +111,29 @@
   width: 220px;
   box-sizing: border-box;
   padding: 24px 22px;
-  margin: 0;
-  background: #FFFFFF;
+  background: #FFF;
   color: #38332E;
   border: 1px solid #E8E1D8;
   border-radius: 4px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+  box-shadow: 0 8px 30px rgba(0,0,0,.10);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate(-8px, -50%);
-  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  transform: translate(-8px,-50%);
+  transition: .3s;
 }
 
 #floating-menu-panel.active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(0, -50%);
+  transform: translate(0,-50%);
 }
 
 #floating-menu-panel .sidebar-heading {
   font-family: 'Noto Serif KR', serif;
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: .22em;
   color: #A18C73;
   padding-bottom: 13px;
   margin-bottom: 10px;
@@ -111,8 +148,7 @@
   font-size: 15px;
   text-decoration: none;
   border-bottom: 1px solid #F0ECE6;
-  background: transparent;
-  transition: color 0.2s, padding-left 0.2s;
+  transition: .2s;
 }
 
 #floating-menu-panel a:hover {
@@ -124,8 +160,41 @@
   margin-top: 20px;
   font-family: 'Noto Serif KR', serif;
   font-size: 10px;
-  letter-spacing: 0.08em;
   color: #A69A8C;
+}
+
+#reading-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+#reading-tools button {
+  min-width: 54px;
+  padding: 7px 5px;
+  border: 1px solid #DED6CA;
+  border-radius: 20px;
+  background: #FFF;
+  color: #38332E;
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  transition: .2s;
+}
+
+#reading-tools button:hover {
+  background: #38332E;
+  color: #FFF;
+}
+
+#reading-tools .tools-heading {
+  width: 90px;
+  margin-bottom: 3px;
+  color: #A18C73;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 8px;
+  letter-spacing: .08em;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -135,6 +204,12 @@
 
   #floating-menu-panel {
     width: 200px;
+  }
+}
+
+@media print {
+  #floating-literature-menu {
+    display: none !important;
   }
 }
 </style>
@@ -151,36 +226,102 @@
 
     wrapper.dataset.menuReady = "true";
 
-    function toggleMenu() {
-      const isOpen = panel.classList.toggle("active");
-
-      btn.setAttribute("aria-expanded", String(isOpen));
-      btn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-      panel.setAttribute("aria-hidden", String(!isOpen));
-    }
-
     function closeMenu() {
       panel.classList.remove("active");
       btn.setAttribute("aria-expanded", "false");
-      btn.setAttribute("aria-label", "Open menu");
       panel.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-label", "Open menu");
     }
 
     btn.addEventListener("click", function (event) {
-      event.preventDefault();
       event.stopPropagation();
-      toggleMenu();
+
+      const isOpen = panel.classList.toggle("active");
+      btn.setAttribute("aria-expanded", String(isOpen));
+      panel.setAttribute("aria-hidden", String(!isOpen));
+      btn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     });
 
     document.addEventListener("click", function (event) {
-      if (!wrapper.contains(event.target)) {
-        closeMenu();
-      }
+      if (!wrapper.contains(event.target)) closeMenu();
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeMenu();
     });
+
+    const backBtn = document.getElementById("floating-back-btn");
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "{{ '/' | relative_url }}";
+        }
+      });
+    }
+
+    const article = document.querySelector(".post-content");
+
+    const decrease = document.getElementById("font-decrease");
+    const increase = document.getElementById("font-increase");
+
+    if (article && decrease && increase) {
+      let fontSize = parseFloat(getComputedStyle(article).fontSize);
+
+      decrease.addEventListener("click", function () {
+        fontSize = Math.max(12, fontSize - 1);
+        article.style.fontSize = fontSize + "px";
+      });
+
+      increase.addEventListener("click", function () {
+        fontSize = Math.min(30, fontSize + 1);
+        article.style.fontSize = fontSize + "px";
+      });
+    }
+
+    const highlightBtn = document.getElementById("highlight-selection");
+
+    if (highlightBtn) {
+      highlightBtn.addEventListener("click", function () {
+        const selection = window.getSelection();
+
+        if (!selection || selection.isCollapsed) {
+          alert("Please select text to highlight.");
+          return;
+        }
+
+        if (!article || !article.contains(selection.anchorNode) ||
+            !article.contains(selection.focusNode)) {
+          alert("Please select text within the article.");
+          return;
+        }
+
+        if (!window.CSS || !CSS.highlights || !window.Highlight) {
+          alert("Highlighting is not supported in this browser.");
+          return;
+        }
+
+        const range = selection.getRangeAt(0).cloneRange();
+        const existing = CSS.highlights.get("reading-highlight");
+
+        const highlights = existing || new Highlight();
+
+        highlights.add(range);
+        CSS.highlights.set("reading-highlight", highlights);
+
+        selection.removeAllRanges();
+      });
+    }
+
+    const printBtn = document.getElementById("print-article");
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
   }
 
   if (document.readyState === "loading") {
@@ -190,3 +331,12 @@
   }
 })();
 </script>
+
+{% if page.layout == 'post2' %}
+<style>
+::highlight(reading-highlight) {
+  background-color: #F5E6A8;
+  color: inherit;
+}
+</style>
+{% endif %}

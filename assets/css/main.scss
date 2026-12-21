@@ -250,3 +250,14 @@ body.search-overlay #reading-tools {
 #reading-tools {
     transition: opacity 0.0s ease;
 }
+
+/* Home: Noto Serif KR */
+body.home {
+  font-family: 'Noto Serif KR', serif;
+}
+
+/* Banner는 기존 폰트 유지 */
+body.home .banner,
+body.home .banner * {
+  font-family: inherit;
+}

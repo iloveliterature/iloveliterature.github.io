@@ -4,9 +4,9 @@
             jsonFile            : '/search.json',
             template            : '<a href="{url}" title="{desc}">{title}</a>',
             searchResults       : '.results',
-            searchResultsTitle  : '<h4>Search results</h4>',
+            searchResultsTitle  : '<h4>검색 결과</h4>',
             limit               : '10',
-            noResults           : '<p>Oh shucks<br/><small>Nothing found :(</small></p>'
+            noResults           : '<p>검색 결과가 없습니다.<br/><small>다른 검색어로 다시 시도해 보세요.</small></p>'
         }, options);
 
         var jsonData = [],

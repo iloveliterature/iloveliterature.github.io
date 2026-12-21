@@ -531,36 +531,29 @@ a.post-tag {
 
 #floating-controls-toggle {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 4px;
 
     width: 76px;
     min-width: 76px;
     max-width: 76px;
     height: 36px;
-    box-sizing: border-box;
 
+    box-sizing: border-box;
     padding: 0 5px;
     overflow: hidden;
     white-space: nowrap;
 }
 
 #floating-controls-toggle .toggle-arrow {
-    display: inline-block;
-    flex: 0 0 auto;
-    font-size: 20px;
-    line-height: 1;
-    transform: none !important;
+    display: none !important;
 }
 
 #floating-controls-toggle .toggle-label {
-    display: inline-block;
-    flex: 0 1 auto;
-    font-size: 8px;
+    display: block;
+    font-size: 9px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
     line-height: 1;
     white-space: nowrap;
     transform: none !important;

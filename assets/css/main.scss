@@ -546,3 +546,33 @@ a.post-tag {
     font-weight: 600;
     letter-spacing: 0.8px;
 }
+
+@media screen and (max-width: 767px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .page-banner {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .page-banner .wrapper {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .page-banner .page-banner-img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .page-banner .page-banner-img > div,
+    .page-banner .page-banner-img img {
+        max-width: 100%;
+    }
+}

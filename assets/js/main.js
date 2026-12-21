@@ -1,3 +1,4 @@
+console.log("MY MAIN.JS IS RUNNING");
 // Fix DOM matches function
 if (!Element.prototype.matches) {
   Element.prototype.matches =
@@ -192,3 +193,4 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+console.log("MY MAIN.JS FINISHED");

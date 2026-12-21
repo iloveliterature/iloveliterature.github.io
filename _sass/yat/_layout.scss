@@ -862,3 +862,14 @@ a:visited .post-badges .post-badge.badge-new {
     }
 }
 
+@include media-query($on-palm) {
+    .page-segments .post-link {
+        display: block;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        text-indent: 0 !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+

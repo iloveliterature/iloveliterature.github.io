@@ -528,3 +528,21 @@ a.post-tag {
         font-size: 14px !important;
     }
 }
+
+#floating-controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#floating-controls-toggle .toggle-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+#floating-controls-toggle .toggle-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}

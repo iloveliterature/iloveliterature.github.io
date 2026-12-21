@@ -167,17 +167,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
 }
 
 #reading-tools button {
-  min-width: 54px;
-  padding: 7px 5px;
+  min-width: 60px;
+  padding: 9px 7px;
   border: 1px solid #DED6CA;
   border-radius: 20px;
   background: #FFF;
   color: #38332E;
-  font-size: 11px;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 13px;
   box-shadow: 0 2px 8px rgba(0,0,0,.06);
   transition: .2s;
 }
@@ -188,12 +189,13 @@
 }
 
 #reading-tools .tools-heading {
-  width: 90px;
-  margin-bottom: 3px;
+  width: 110px;
+  margin-bottom: 5px;
   color: #A18C73;
   font-family: 'Noto Serif KR', serif;
-  font-size: 8px;
-  letter-spacing: .08em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .09em;
   text-align: center;
 }
 
@@ -264,22 +266,48 @@
 
     const article = document.querySelector(".post-content");
 
-    const decrease = document.getElementById("font-decrease");
-    const increase = document.getElementById("font-increase");
+const decrease = document.getElementById("font-decrease");
+const increase = document.getElementById("font-increase");
 
-    if (article && decrease && increase) {
-      let fontSize = parseFloat(getComputedStyle(article).fontSize);
+if (article && decrease && increase) {
 
-      decrease.addEventListener("click", function () {
-        fontSize = Math.max(12, fontSize - 1);
-        article.style.fontSize = fontSize + "px";
-      });
+  const textElements = article.querySelectorAll(
+    "p, li, blockquote, .footnotes, .footnotes p"
+  );
 
-      increase.addEventListener("click", function () {
-        fontSize = Math.min(30, fontSize + 1);
-        article.style.fontSize = fontSize + "px";
-      });
-    }
+  const originalSizes = new Map();
+
+  textElements.forEach(function (element) {
+    originalSizes.set(
+      element,
+      parseFloat(getComputedStyle(element).fontSize)
+    );
+  });
+
+  let fontScale = 1;
+
+  function updateFontSize() {
+    textElements.forEach(function (element) {
+      const originalSize = originalSizes.get(element);
+
+      element.style.setProperty(
+        "font-size",
+        (originalSize * fontScale) + "px",
+        "important"
+      );
+    });
+  }
+
+  decrease.addEventListener("click", function () {
+    fontScale = Math.max(0.7, fontScale - 0.1);
+    updateFontSize();
+  });
+
+  increase.addEventListener("click", function () {
+    fontScale = Math.min(1.5, fontScale + 0.1);
+    updateFontSize();
+  });
+}
 
     const highlightBtn = document.getElementById("highlight-selection");
 
@@ -294,7 +322,7 @@
 
         if (!article || !article.contains(selection.anchorNode) ||
             !article.contains(selection.focusNode)) {
-          alert("Please select text within the article.");
+          alert("강조할 텍스트를 선택하세요!");
           return;
         }
 

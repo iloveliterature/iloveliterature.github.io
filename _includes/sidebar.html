@@ -1,4 +1,14 @@
+{% if page.layout == 'post2' %}
+<button id="floating-controls-toggle"
+        type="button"
+        aria-label="Hide floating controls"
+        aria-expanded="true">
+  <span>‹</span>
+</button>
+{% endif %}
 
+<div id="floating-controls">
+  
 <div id="floating-literature-menu">
 
   {% unless page.url == '/' %}
@@ -38,7 +48,7 @@
     
   </div>
   {% endif %}
-
+</div><!-- #floating-controls -->
 </div>
 
 <style>

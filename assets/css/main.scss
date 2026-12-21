@@ -1,197 +1,218 @@
-
 ---
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
-
-@import "yat";
-@import "overlay";
-
-/* ========================================
-   Global Theme
-======================================== */
-
 :root {
-    color-scheme: light !important;
-    background-color: #FFFFFF !important;
-    color: #333333 !important;
+  color-scheme: light !important;
+  background-color: #FFFFFF !important;
+  color: #333333 !important;
 }
 
 html,
 body {
-    background-color: #FFFFFF !important;
-    color: #333333 !important;
-    max-width: 100%;
+  background-color: #FFFFFF !important;
+  color: #333333 !important;
 }
-
-/* Default theme colors */
-
+// Default theme colors
 $theme-colors: (
-    "coolblack": #090a0b,
-    "spacegrey": #353535,
-    "snowwhite": #ffffff,
+  "coolblack": #090a0b,
+  "spacegrey": #353535,
+  "snowwhite": #ffffff,
 );
 
-/* Default brand colors */
-
+// Default brand colors
 $brand-colors: (
-    "orangered": #ff5100,
-    "greatgold": #f2cb05,
-    "greenblue": #389092,
+  "orangered": #ff5100,
+  "greatgold": #f2cb05,
+  "greenblue": #389092,
 );
 
 $theme-name: "{{ site.theme_color }}";
 $brand-name: "{{ site.brand_color }}";
-
 $theme-color: map-get($theme-colors, "snowwhite");
 $brand-color: map-get($brand-colors, "orangered");
 
 @if map-has-key($theme-colors, $theme-name) {
-    $theme-color: map-get($theme-colors, $theme-name);
+  $theme-color: map-get($theme-colors, $theme-name);
 } @else if str-index($theme-name, "#") == 1 {
-    $theme-color: {{ site.theme_color | default: '#000000' }};
+  $theme-color: {{ site.theme_color | default: '#000000' }};
+}
+
+.site-header nav a {
+  color: #000000 !important; /* 원하는 색상으로 변경 */
+}
+.site-logo {
+  color: #000000 !important; /* 원하는 색상으로 변경 */
+  position: relative; 
+  left: -10px; /* 왼쪽으로 10px 이동 */
 }
 
 @if map-has-key($brand-colors, $brand-name) {
-    $brand-color: map-get($brand-colors, $brand-name);
+  $brand-color: map-get($brand-colors, $brand-name);
 } @else if str-index($brand-name, "#") == 1 {
-    $brand-color: {{ site.brand_color | default: '#ff5100' }};
+  $brand-color: {{ site.brand_color | default: '#ff5100' }};
 }
 
 $content-width: {{ site.content_width | default: '920px' }};
 
-/* Click to top theme */
-
+// Click to top theme
 $click-to-top-light-background-color: {{ site.click_to_top.light.background_color | default: "white" }};
 $click-to-top-light-color: {{ site.click_to_top.light.color | default: "#454545" }};
 $click-to-top-dark-background-color: {{ site.click_to_top.dark.background_color | default: "#34323d" }};
 $click-to-top-dark-color: {{ site.click_to_top.dark.color | default: "#bbb" }};
 
-/* Selection styles */
-
+// Selection styles
 $selection-color: unquote("{{ site.selection.color }}");
 $selection-background-color: unquote("{{ site.selection.background_color }}");
 
 @if $selection-color == "" {
-    $selection-color: inherit;
+  $selection-color: inherit;
 }
-
 @if $selection-background-color == "" {
-    $selection-background-color: rgba(invert($brand-color), 0.3);
+  $selection-background-color: rgba(invert($brand-color), 0.3);
 }
 
-/* ========================================
-   Header & Logo
-======================================== */
-
-.site-header nav a {
-    color: #000000 !important;
-}
-
-.site-logo {
-    color: #000000 !important;
-    position: relative;
-    left: -10px;
-}
+/* assets/css/main.scss에 추가 */
 
 .logo-container {
-    position: relative;
-    top: 0;
-    left: -10px;
-    margin-left: 0;
-    padding-left: 0;
+  position: relative;
+  top: 0;
+  left: -10px; /* 이미지를 헤더의 가장 왼쪽으로 정렬 */
+  margin-left: 0; /* 왼쪽 여백 제거 */
+  padding-left: 0; /* 필요 시 추가 */
 }
 
 .logo-image {
-    height: 100px;
-    width: auto;
-    left: -10px;
-    transition: opacity 0.3s ease;
+  height: 100px;  /* 필요 높이 조정 */
+  width: auto;
+  left: -10px; /* 이미지를 헤더의 가장 왼쪽으로 정렬 */
+  transition: opacity 0.3s ease; /* 호버 효과 추가 */
 
-    &:hover {
-        opacity: 0.8;
-    }
+  &:hover {
+    opacity: 0.8;
+  }
 }
 
-img.logo-image {
-    display: none;
+
+  img.logo-image {
+  display: none;
 }
 
-.site-nav a {
-    font-family: 'Black Han Sans', sans-serif;
-}
 
-/* ========================================
-   Banner
-======================================== */
+.site-nav a { font-family: 'Black Han Sans', sans-serif; }
 
 .subheading {
-    text-align: center;
+    text-align: center; /* subheading만 가운데 정렬 */
     width: 100%;
-    margin: 0 auto;
+    margin: 0 auto; /* 가운데 정렬 유지 */
     display: block;
 }
 
 .banner {
-    border-bottom: 0.3px solid black;
+    border-bottom: 0.3px solid black; /* 두께 3px, 검은색 라인 */
 }
 
-/* ========================================
-   Search Button
-======================================== */
-
 .btn-search {
-    background: none;
-    border: none;
-    padding: 5px;
-    cursor: pointer;
-    z-index: 9999;
+  background: none;  /* 배경 색 제거 */
+  border: none;      /* 테두리 제거 */
+  padding: 5px;      /* 클릭하기 편하도록 약간의 패딩 추가 */
+  cursor: pointer;   /* 마우스 커서를 포인터로 변경 */
+  z-index: 9999;  /* 다른 요소보다 위로 표시 */
 }
 
 .btn-search i {
-    font-size: 18px;
-    color: #333;
-    transform: translate(22px, 20px) !important;
+  font-size: 18px;   /* 아이콘 크기 조정 */
+  color: #333;       /* 아이콘 색상 */
+  transform: translate(22px, 20px) !important; 
 }
 
 .btn-search:hover i {
-    color: #555;
+  color: #555;       /* 호버 시 아이콘 색상 변경 */
 }
-
-/* Search Overlay */
 
 .overlay-form.active {
     top: 0;
     left: 0;
-    opacity: 1;
+    opacity: 1;  /* 활성화되면 보이게 함 */
 }
 
 .search-wrapper .results li {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .search-wrapper .results li .meta-info {
-    margin-left: auto;
-    font-size: 0.9em;
-    color: #fff;
-    text-overflow: ellipsis;
+  margin-left: auto;  /* 오른쪽으로 밀기 */
+  font-size: 0.9em;
+  color: #fff;
+    text-overflow: ellipsis; /* 넘칠 경우 "..."으로 표시 */
 }
 
 .search-wrapper .results li .author {
-    margin-right: 2px;
+  margin-right: 2px; /* 작가 이름과 날짜 사이의 여백 */
 }
 
 .search-wrapper .results li time {
-    display: inline-block;
-    visibility: visible !important;
-    overflow: visible !important;
-    font-size: 0.7rem;
-    color: #fff;
+  display: inline-block; /* 보이게 하도록 display 속성 설정 */
+  visibility: visible  !important;   /* 숨겨지지 않도록 */
+  overflow: visible  !important; 
+  font-size: 0.7rem ;  /* 크기를 적당히 설정 */
+  color: #fff ;  /* 글자색을 검정색으로 설정 */
+  
 }
 
-/* ========================================
-   Overlay Background
-======================================== */
+@media (max-width: 768px) {
+  .post-meta {
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .wrapper {
+    width: 95%;
+    padding: 0 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+
+.site-header-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo-image{
+    height:45px;
+}
+
+.btn-search{
+    margin-left:auto;
+}
+
+}
+
+img{
+    max-width:100%;
+    height:auto;
+}
+
+@import "yat";
+// main.scss 또는 기본 SCSS 파일에 추가
+@import 'overlay';
 
 body.nav-overlay,
 body.search-overlay {
@@ -215,33 +236,28 @@ body.search-overlay {
     }
 }
 
-/* Hide floating controls when search is open */
 
+/* Hide floating controls visually when search overlay is open */
 body.search-overlay #floating-literature-menu,
 body.search-overlay #reading-tools {
-    opacity: 0;
+    opacity: 0.0;
     pointer-events: none;
-    transition: opacity 0s ease;
+    transition: opacity 0.0s ease;
 }
 
+/* Restore floating controls when search overlay is closed */
 #floating-literature-menu,
 #reading-tools {
-    transition: opacity 0s ease;
+    transition: opacity 0.0s ease;
 }
 
-/* ========================================
-   Typography
-======================================== */
-
 /* Home & About: Noto Serif KR */
-
 body.page-home main.page-content,
 body.page-about main.page-content {
     font-family: 'Noto Serif KR', serif;
 }
 
-/* Main content headings */
-
+/* 일반 본문 텍스트 */
 body.page-home main.page-content p,
 body.page-home main.page-content h1,
 body.page-home main.page-content h2,
@@ -259,12 +275,8 @@ body.page-about main.page-content h6 {
     font-family: 'Noto Serif KR', serif !important;
 }
 
-/* ========================================
-   Post Metadata
-======================================== */
-
+/* Restore Font Awesome 4 icons */
 /* Font Awesome 4 */
-
 .post-meta .fa {
     font-family: FontAwesome !important;
     font-style: normal;
@@ -272,13 +284,13 @@ body.page-about main.page-content h6 {
 }
 
 /* Font Awesome 6 */
-
 .post-meta .fa-solid {
     font-family: "Font Awesome 6 Free" !important;
     font-style: normal;
     font-weight: 900 !important;
 }
 
+/* Home post metadata */
 .post-meta {
     font-size: 15px !important;
     line-height: 1.8;
@@ -294,87 +306,30 @@ body.page-about main.page-content h6 {
     font-size: inherit !important;
 }
 
-/* ========================================
-   Post Tags
-======================================== */
-
+/* Post tags */
 .post-tags {
     font-size: 14px !important;
     margin-top: 8px;
 }
 
-.post-tags .post-tag,
-a.post-tag {
-    display: inline-block;
+.post-tags .post-tag {
     font-size: 14px !important;
+    margin-right: 6px;
+}
+
+body.page-home main.page-content .post-header .post-tags a.post-tag {
+    font-size: 24px !important;
+}
+
+a.post-tag {
+    font-size: 24px !important;
     font-family: 'Noto Serif KR', serif !important;
     font-weight: 500 !important;
-    line-height: 1.8 !important;
-
-    color: #000;
-    text-decoration: none;
-    border: none;
-
-    padding: 2px 4px;
-    margin-right: 6px;
-    margin-bottom: 8px;
-
-    transition: color 0.2s;
-
-    &:hover {
-        color: #787878;
-    }
+    line-height: 2 !important;
 }
 
-/* ========================================
-   Floating Sidebar Toggle
-======================================== */
 
-/* SIDEBAR text only */
 
-#floating-controls-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 76px;
-    min-width: 76px;
-    max-width: 76px;
-
-    height: 36px;
-    box-sizing: border-box;
-
-    padding: 0 5px;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-/* Hide old arrow if it remains in HTML */
-
-#floating-controls-toggle .toggle-arrow {
-    display: none !important;
-}
-
-#floating-controls-toggle .toggle-label {
-    display: inline-block;
-
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    line-height: 1;
-
-    white-space: nowrap;
-    transform: none !important;
-}
-
-/* ========================================
-   Global Images
-======================================== */
-
-img {
-    max-width: 100%;
-    height: auto;
-}
 
 /* ========================================
    Mobile Responsive Design
@@ -383,15 +338,9 @@ img {
 @media screen and (max-width: 767px) {
 
     /* Global */
-
-    html,
-    body {
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
     body {
         font-size: 16px;
+        overflow-x: hidden;
     }
 
     .wrapper {
@@ -399,17 +348,9 @@ img {
         max-width: 100% !important;
         padding-left: 20px !important;
         padding-right: 20px !important;
-        box-sizing: border-box;
     }
 
     /* Header */
-
-    .site-header-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
     .site-header .wrapper {
         padding-left: 16px !important;
         padding-right: 16px !important;
@@ -417,21 +358,224 @@ img {
 
     .logo-image {
         max-width: 150px;
-        height: 45px;
-    }
-
-    .btn-search {
-        margin-left: auto;
+        height: auto;
     }
 
     /* Banner */
+    .page-banner {
+        min-height: 220px !important;
+        height: auto !important;
+    }
+
+    .page-banner-heading {
+        font-size: 28px !important;
+    }
+
+    .page-banner-subheading {
+        font-size: 16px !important;
+    }
+
+    /* Main content */
+    .page-content {
+        padding-top: 24px !important;
+    }
+
+    .post-title {
+        font-size: 25px !important;
+        line-height: 1.5 !important;
+    }
+
+    .post-subtitle {
+        font-size: 17px !important;
+    }
+
+    /* Post metadata */
+    .post-meta {
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+    }
+
+    .post-meta i {
+        font-size: 13px !important;
+    }
+
+    /* Tags */
+    a.post-tag {
+        font-size: 18px !important;
+        line-height: 1.8 !important;
+    }
+
+    /* Footer */
+    .site-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Images */
+    .page-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Tables */
+    .page-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .sidebar {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
+
+@media screen and (max-width: 767px) {
+
+    /* Post title */
+    .post-title {
+        font-size: 21px !important;
+        line-height: 1.4;
+    }
+
+    /* Post subtitle */
+    .post-subtitle {
+        font-size: 15px !important;
+        line-height: 1.5;
+    }
+
+    /* Post metadata */
+    .post-meta {
+        font-size: 12px !important;
+        line-height: 1.7;
+    }
+
+    .post-meta i {
+        font-size: 12px !important;
+    }
+
+    /* Tags */
+    .post-tags .post-tag {
+        font-size: 12px !important;
+        margin-right: 4px;
+    }
+
+    /* Post spacing */
+    .post-header {
+        margin-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .page-content .wrapper {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    body.page-home .page-content .wrapper {
+        width: auto;
+        max-width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    body.page-home .post-title {
+        font-size: 21px !important;
+        line-height: 1.45;
+    }
+
+    body.page-home .post-subtitle {
+        font-size: 14px !important;
+        line-height: 1.5;
+    }
+
+    body.page-home .post-meta {
+        font-size: 11px !important;
+    }
+
+    body.page-home .post-tags .post-tag {
+        font-size: 12px !important;
+    }
+
+    body.page-home .page-banner {
+        height: 240px !important;
+        min-height: 240px !important;
+        overflow: hidden;
+    }
+
+    body.page-home .page-banner .page-banner-img > div {
+        background-size: cover !important;
+        background-position: center center !important;
+    }
+
+    body.page-home .page-banner .page-banner-img img,
+    body.page-home .page-banner .page-banner-img video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    body.page-home .page-banner-heading {
+        font-size: 26px !important;
+    }
+
+    body.page-home .page-banner-subheading {
+        font-size: 14px !important;
+    }
+}
+
+#floating-controls-toggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    height: 36px;
+    box-sizing: border-box;
+
+    padding: 0 5px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#floating-controls-toggle .toggle-arrow {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-size: 20px;
+    line-height: 1;
+    transform: none !important;
+}
+
+#floating-controls-toggle .toggle-label {
+    display: inline-block;
+    flex: 0 1 auto;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    white-space: nowrap;
+    transform: none !important;
+}
+
+@media screen and (max-width: 767px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
     .page-banner {
         width: 100%;
         max-width: 100%;
-        height: 240px !important;
-        min-height: 240px !important;
-        overflow: hidden;
         box-sizing: border-box;
     }
 
@@ -446,134 +590,13 @@ img {
         max-width: 100%;
     }
 
-    .page-banner .page-banner-img > div {
-        background-size: cover !important;
-        background-position: center center !important;
-    }
-
-    .page-banner .page-banner-img img,
-    .page-banner .page-banner-img video {
-        width: 100%;
-        height: 100%;
+    .page-banner .page-banner-img > div,
+    .page-banner .page-banner-img img {
         max-width: 100%;
-        object-fit: cover;
     }
+}
 
-    .page-banner-heading {
-        font-size: 26px !important;
-    }
-
-    .page-banner-subheading {
-        font-size: 14px !important;
-    }
-
-    /* Main Content */
-
-    .page-content {
-        padding-top: 24px !important;
-    }
-
-    .page-content .wrapper {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
-    }
-
-    /* Post Title */
-
-    .post-title {
-        font-size: 21px !important;
-        line-height: 1.4 !important;
-    }
-
-    .post-subtitle {
-        font-size: 15px !important;
-        line-height: 1.5 !important;
-    }
-
-    /* Post Metadata */
-
-    .post-meta {
-        display: flex;
-        flex-wrap: wrap;
-        font-size: 12px !important;
-        line-height: 1.7 !important;
-    }
-
-    .post-meta i {
-        font-size: 12px !important;
-    }
-
-    /* Tags */
-
-    .post-tags .post-tag,
-    a.post-tag {
-        font-size: 12px !important;
-        line-height: 1.8 !important;
-        margin-right: 4px;
-    }
-
-    /* Post Spacing */
-
-    .post-header {
-        margin-bottom: 20px;
-    }
-
-    /* Footer */
-
-    .site-footer {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    /* Images */
-
-    .page-content img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    /* Tables */
-
-    .page-content table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-    }
-
-    /* Sidebar */
-
-    .sidebar {
-        background: rgba(255, 255, 255, 0.5);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
-
-    /* Sidebar Toggle */
-
-    #floating-controls-toggle {
-        width: 76px;
-        min-width: 76px;
-        max-width: 76px;
-        height: 36px;
-
-        padding: 0 5px;
-        box-sizing: border-box;
-        overflow: hidden;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #floating-controls-toggle .toggle-label {
-        font-size: 9px;
-        letter-spacing: 0.8px;
-        white-space: nowrap;
-        transform: none !important;
-    }
-
-    /* Home-specific typography */
-
+@media screen and (max-width: 767px) {
     body.page-home .post-title {
         font-size: 19px !important;
         line-height: 1.4 !important;
@@ -581,14 +604,27 @@ img {
 
     body.page-home .post-subtitle {
         font-size: 13px !important;
-        line-height: 1.5 !important;
     }
+}
 
-    body.page-home .post-meta {
-        font-size: 11px !important;
-    }
+#floating-controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    body.page-home .post-tags .post-tag {
-        font-size: 12px !important;
-    }
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 5px;
+    overflow: hidden;
+}
+
+#floating-controls-toggle .toggle-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    transform: none !important;
 }

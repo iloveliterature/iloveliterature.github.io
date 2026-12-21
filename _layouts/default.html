@@ -7,27 +7,27 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="{{ site.baseurl }}/assets/js/jekyll-search.jquery.js"></script>
 
-  <body>
+  <body class="{% if page.url == '/' %}page-home{% elsif page.url contains 'about' %}page-about{% endif %}">
 
-    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 
-    {%- include views/header.html -%}
+  {%- include views/header.html -%}
 
-    {% include sidebar.html %}
+  {% include sidebar.html %}
 
-    {%- include views/banner.html -%}
+  {%- include views/banner.html -%}
 
-    {%- include extensions/hashlocate.html -%}
+  {%- include extensions/hashlocate.html -%}
 
-    {%- include extensions/click-to-top.html -%}
+  {%- include extensions/click-to-top.html -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </main>
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper">
+      {{ content }}
+    </div>
+  </main>
 
-    {%- include views/footer.html -%}
+  {%- include views/footer.html -%}
 
-  </body>
+</body>
 </html>

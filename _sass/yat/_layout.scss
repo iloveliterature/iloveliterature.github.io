@@ -889,3 +889,29 @@ a:visited .post-badges .post-badge.badge-new {
     }
 }
 
+@include media-query($on-palm) {
+    .page-segments .post-meta {
+        white-space: nowrap;
+    }
+
+    .page-segments .post-title-wrapper {
+        display: block;
+        width: 100%;
+        margin-left: 0;
+        padding-left: 0;
+        box-sizing: border-box;
+    }
+
+    .page-segments .post-title-wrapper .post-link {
+        display: block;
+        width: 100%;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+        margin-left: 0 !important;
+        padding-left: 0;
+        text-indent: 0;
+        box-sizing: border-box;
+    }
+}
+

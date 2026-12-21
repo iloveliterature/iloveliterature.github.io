@@ -851,4 +851,11 @@ a:visited .post-badges .post-badge.badge-new {
     }
 }
 
+@include media-query($on-palm) {
+    .page-segments .post-link {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+    }
+}
 

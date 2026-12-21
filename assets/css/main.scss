@@ -547,19 +547,6 @@ a.post-tag {
     white-space: nowrap;
 }
 
-#floating-controls-toggle .toggle-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 11px !important;
-    line-height: 1 !important;
-    transform: none !important;
-
-    flex: 0 0 auto;
-    margin: 0;
-    padding: 0;
-}
 
 #floating-controls-toggle .toggle-label {
     display: inline-flex;
@@ -666,15 +653,6 @@ a.post-tag {
         font-size: 18px !important;
         line-height: 1.25 !important;
     }
-}
-
-#floating-controls-toggle .toggle-arrow {
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    font-size: 18px !important;
-    line-height: 1 !important;
-    transform: none !important;
 }
 
   @media screen and (max-width: 768px) {

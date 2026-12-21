@@ -469,4 +469,10 @@ a.post-tag {
     }
 }
 
+@media screen and (max-width: 767px) {
+    .page-content .wrapper {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
 

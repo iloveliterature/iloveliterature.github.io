@@ -56,3 +56,63 @@ function smoothScrollTo(y, time) {
   }
 }
 
+
+// Search overlay
+$(document).ready(function () {
+  var searchButton = $('.btn-search');
+  var searchWrapper = $('.search-wrapper');
+  var searchForm = $('.search-form');
+  var searchField = $('.search-field');
+  var closeButton = searchWrapper.find('.btn-close');
+
+  // Open search
+  searchButton.on('click', function (e) {
+    e.preventDefault();
+
+    $('body').addClass('search-overlay');
+    searchWrapper.css('display', 'block');
+
+    setTimeout(function () {
+      searchForm.addClass('active');
+      searchField.trigger('focus');
+    }, 10);
+  });
+
+  // Close search
+  closeButton.on('click', function (e) {
+    e.preventDefault();
+
+    $('body').removeClass('search-overlay');
+    searchForm.removeClass('active');
+
+    setTimeout(function () {
+      searchWrapper.css('display', 'none');
+    }, 300);
+  });
+
+  // Initialize Jekyll search
+  if (
+    searchField.length &&
+    typeof $.fn.simpleJekyllSearch === 'function'
+  ) {
+    searchField.simpleJekyllSearch({
+      jsonFile: '/search.json',
+      searchResults: '.search-wrapper .results',
+      limit: 10
+    });
+  }
+
+  // Close with Escape key
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape') {
+      $('body').removeClass('search-overlay');
+      searchForm.removeClass('active');
+
+      setTimeout(function () {
+        searchWrapper.css('display', 'none');
+      }, 300);
+    }
+  });
+});
+
+

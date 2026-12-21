@@ -276,8 +276,16 @@ body.page-about main.page-content h6 {
 }
 
 /* Restore Font Awesome 4 icons */
+/* Font Awesome 4 */
 .post-meta .fa {
     font-family: FontAwesome !important;
     font-style: normal;
     font-weight: normal;
+}
+
+/* Font Awesome 6 */
+.post-meta .fa-solid {
+    font-family: "Font Awesome 6 Free" !important;
+    font-style: normal;
+    font-weight: 900 !important;
 }

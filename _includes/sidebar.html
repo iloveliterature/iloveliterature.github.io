@@ -1,57 +1,64 @@
-{% if page.layout == 'post2' %}
-<button id="floating-controls-toggle"
-        type="button"
-        aria-label="Hide floating controls"
-        aria-expanded="true">
-  <span>‹</span>
-</button>
-{% endif %}
 
-<div id="floating-controls">
-  
 <div id="floating-literature-menu">
 
-  {% unless page.url == '/' %}
-  <button id="floating-back-btn" type="button" aria-label="Back">
-    ← Back
-  </button>
-  {% endunless %}
-
-  <button id="floating-menu-btn"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="floating-menu-panel">
-    <span class="menu-icon">☰</span>
-  </button>
-
-  <nav id="floating-menu-panel" aria-hidden="true">
-    <div class="sidebar-heading">MENU</div>
-    <a href="{{ '/' | relative_url }}">Home</a>
-    <a href="{{ '/about.html' | relative_url }}">About</a>
-    <a href="{{ '/archives.html' | relative_url }}">Archives</a>
-    <a href="{{ '/categories.html' | relative_url }}">월간리뷰</a>
-    <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
-  </nav>
-
   {% if page.layout == 'post2' %}
-  <div id="reading-tools">
-    <button id="font-decrease" type="button" aria-label="Decrease font size">A−</button>
-    <button id="font-increase" type="button" aria-label="Increase font size">A+</button>
-    <div class="line-spacing-control">
-      <span>Line spacing</span>
-      <button id="line-decrease" type="button">−</button>
-      <button id="line-increase" type="button">+</button>
-    </div>
-    <button id="highlight-selection" type="button">Highlight</button>
-    <button id="print-article" type="button">Print</button>
-    
-  </div>
+  <button id="floating-controls-toggle"
+          type="button"
+          aria-label="Hide floating controls"
+          aria-expanded="true">
+    <span>‹</span>
+  </button>
   {% endif %}
-</div><!-- #floating-controls -->
+
+  <div id="floating-controls">
+
+    {% unless page.url == '/' %}
+    <button id="floating-back-btn" type="button" aria-label="Back">
+      ← Back
+    </button>
+    {% endunless %}
+
+    <button id="floating-menu-btn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="floating-menu-panel">
+      <span class="menu-icon">☰</span>
+    </button>
+
+    <nav id="floating-menu-panel" aria-hidden="true">
+      <div class="sidebar-heading">MENU</div>
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/about.html' | relative_url }}">About</a>
+      <a href="{{ '/archives.html' | relative_url }}">Archives</a>
+      <a href="{{ '/categories.html' | relative_url }}">월간리뷰</a>
+      <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
+    </nav>
+
+    {% if page.layout == 'post2' %}
+    <div id="reading-tools">
+      <button id="font-decrease" type="button" aria-label="Decrease font size">A−</button>
+      <button id="font-increase" type="button" aria-label="Increase font size">A+</button>
+
+      <div class="line-spacing-control">
+        <span>Line spacing</span>
+        <button id="line-decrease" type="button">−</button>
+        <button id="line-increase" type="button">+</button>
+      </div>
+
+      <button id="highlight-selection" type="button">Highlight</button>
+      <button id="print-article" type="button">Print</button>
+    </div>
+    {% endif %}
+
+  </div>
 </div>
 
 <style>
+/* =================================
+   Floating menu wrapper
+================================= */
+
 #floating-literature-menu {
   position: fixed;
   top: 50%;
@@ -62,13 +69,26 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  width: 76px;
+}
+
+#floating-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   width: 54px;
+  transition: transform 0.35s ease, opacity 0.3s ease;
 }
 
 #floating-literature-menu button {
   font-family: 'Noto Serif KR', serif;
   cursor: pointer;
 }
+
+/* =================================
+   Back button
+================================= */
 
 #floating-back-btn {
   width: 76px;
@@ -86,6 +106,10 @@
   background: #38332E;
   color: #FFF;
 }
+
+/* =================================
+   Menu button
+================================= */
 
 #floating-menu-btn {
   appearance: none;
@@ -117,6 +141,10 @@
 #floating-menu-btn[aria-expanded="true"] .menu-icon {
   transform: rotate(90deg);
 }
+
+/* =================================
+   Menu panel
+================================= */
 
 #floating-menu-panel {
   position: absolute;
@@ -177,6 +205,10 @@
   color: #A69A8C;
 }
 
+/* =================================
+   Reading tools
+================================= */
+
 #reading-tools {
   display: flex;
   flex-direction: column;
@@ -214,23 +246,6 @@
   text-align: center;
 }
 
-@media (max-width: 768px) {
-  #floating-literature-menu {
-    left: 14px;
-  }
-
-  #floating-menu-panel {
-    width: 200px;
-  }
-}
-
-@media print {
-  #floating-literature-menu {
-    display: none !important;
-  }
-}
-
-/* Line spacing control */
 #reading-tools .line-spacing-control {
   display: flex;
   align-items: center;
@@ -252,18 +267,82 @@
   border-radius: 50%;
 }
 
-/* Reading Mode button */
 #reading-tools #reading-mode {
   width: 76px;
   min-width: 76px;
   white-space: normal;
   line-height: 1.4;
 }
+
+/* =================================
+   Mobile controls toggle
+================================= */
+
+#floating-controls-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  #floating-literature-menu {
+    left: 14px;
+  }
+
+  #floating-menu-panel {
+    width: 200px;
+  }
+
+  {% if page.layout == 'post2' %}
+
+  #floating-controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #DED6CA;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #38332E;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    transition: background .2s ease;
+  }
+
+  #floating-controls-toggle span {
+    display: inline-block;
+    transition: transform .35s ease;
+  }
+
+  #floating-literature-menu.controls-hidden #floating-controls {
+    transform: translateX(calc(-100vw - 100px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #floating-literature-menu.controls-hidden #floating-controls-toggle span {
+    transform: rotate(180deg);
+  }
+
+  {% endif %}
+}
+
+/* =================================
+   Print
+================================= */
+
+@media print {
+  #floating-literature-menu {
+    display: none !important;
+  }
+}
 </style>
 
 <script>
 (function () {
   function initFloatingMenu() {
+
     const wrapper = document.getElementById("floating-literature-menu");
     const btn = document.getElementById("floating-menu-btn");
     const panel = document.getElementById("floating-menu-panel");
@@ -273,30 +352,6 @@
 
     wrapper.dataset.menuReady = "true";
 
-    // Mobile floating controls toggle
-const controlsToggle = document.getElementById("floating-controls-toggle");
-
-if (controlsToggle) {
-  controlsToggle.addEventListener("click", function (event) {
-    event.stopPropagation();
-
-    const isHidden = wrapper.classList.toggle("controls-hidden");
-
-    controlsToggle.setAttribute("aria-expanded", String(!isHidden));
-    controlsToggle.setAttribute(
-      "aria-label",
-      isHidden ? "Show floating controls" : "Hide floating controls"
-    );
-
-    controlsToggle.querySelector("span").textContent = "‹";
-
-    // Close menu panel when hiding controls
-    if (isHidden) {
-      closeMenu();
-    }
-  });
-}
-
     function closeMenu() {
       panel.classList.remove("active");
       btn.setAttribute("aria-expanded", "false");
@@ -304,22 +359,53 @@ if (controlsToggle) {
       btn.setAttribute("aria-label", "Open menu");
     }
 
+    /* Mobile controls toggle */
+
+    const controlsToggle = document.getElementById("floating-controls-toggle");
+
+    if (controlsToggle) {
+      controlsToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        const isHidden = wrapper.classList.toggle("controls-hidden");
+
+        controlsToggle.setAttribute("aria-expanded", String(!isHidden));
+        controlsToggle.setAttribute(
+          "aria-label",
+          isHidden ? "Show floating controls" : "Hide floating controls"
+        );
+
+        if (isHidden) {
+          closeMenu();
+        }
+      });
+    }
+
+    /* Menu button */
+
     btn.addEventListener("click", function (event) {
       event.stopPropagation();
 
       const isOpen = panel.classList.toggle("active");
+
       btn.setAttribute("aria-expanded", String(isOpen));
       panel.setAttribute("aria-hidden", String(!isOpen));
       btn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     });
 
     document.addEventListener("click", function (event) {
-      if (!wrapper.contains(event.target)) closeMenu();
+      if (!wrapper.contains(event.target)) {
+        closeMenu();
+      }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") {
+        closeMenu();
+      }
     });
+
+    /* Back button */
 
     const backBtn = document.getElementById("floating-back-btn");
 
@@ -333,263 +419,287 @@ if (controlsToggle) {
       });
     }
 
+    /* Article */
+
     const article = document.querySelector(".post-content");
 
-const decrease = document.getElementById("font-decrease");
-const increase = document.getElementById("font-increase");
+    /* Font size */
 
-if (article && decrease && increase) {
+    const decrease = document.getElementById("font-decrease");
+    const increase = document.getElementById("font-increase");
 
-  const textElements = article.querySelectorAll(
-    "p, li, blockquote, .footnotes, .footnotes p"
-  );
+    if (article && decrease && increase) {
 
-  const originalSizes = new Map();
-
-  textElements.forEach(function (element) {
-    originalSizes.set(
-      element,
-      parseFloat(getComputedStyle(element).fontSize)
-    );
-  });
-
-  let fontScale = 1;
-
-  function updateFontSize() {
-    textElements.forEach(function (element) {
-      const originalSize = originalSizes.get(element);
-
-      element.style.setProperty(
-        "font-size",
-        (originalSize * fontScale) + "px",
-        "important"
+      const textElements = article.querySelectorAll(
+        "p, li, blockquote, .footnotes, .footnotes p"
       );
-    });
-  }
 
-  decrease.addEventListener("click", function () {
-    fontScale = Math.max(0.7, fontScale - 0.1);
-    updateFontSize();
-  });
+      const originalSizes = new Map();
 
-  increase.addEventListener("click", function () {
-    fontScale = Math.min(1.5, fontScale + 0.1);
-    updateFontSize();
-  });
-}
-
-// Line spacing
-const lineDecrease = document.getElementById("line-decrease");
-const lineIncrease = document.getElementById("line-increase");
-
-if (article && lineDecrease && lineIncrease) {
-  let lineSpacing = parseFloat(getComputedStyle(article).lineHeight) /
-                    parseFloat(getComputedStyle(article).fontSize);
-
-  if (!Number.isFinite(lineSpacing)) lineSpacing = 1.8;
-
-  lineSpacing = Math.max(1.4, Math.min(2.4, lineSpacing));
-
-  function updateLineSpacing() {
-    const elements = article.querySelectorAll(
-      "p, li, blockquote, .footnotes, .footnotes p"
-    );
-
-    article.style.setProperty("line-height", lineSpacing, "important");
-
-    elements.forEach(function (element) {
-      element.style.setProperty(
-        "line-height",
-        lineSpacing,
-        "important"
-      );
-    });
-  }
-
-  lineDecrease.addEventListener("click", function () {
-    lineSpacing = Math.max(1.4, Math.round((lineSpacing - 0.1) * 10) / 10);
-    updateLineSpacing();
-  });
-
-  lineIncrease.addEventListener("click", function () {
-    lineSpacing = Math.min(2.4, Math.round((lineSpacing + 0.1) * 10) / 10);
-    updateLineSpacing();
-  });
-}
-
-const highlightBtn = document.getElementById("highlight-selection");
-
-if (highlightBtn) {
-  highlightBtn.addEventListener("click", function () {
-    const selection = window.getSelection();
-
-    if (!selection || selection.isCollapsed) {
-      alert("먼저 강조할 텍스트를 선택해 주세요.");
-      return;
-    }
-
-    if (
-      !article ||
-      !article.contains(selection.anchorNode) ||
-      !article.contains(selection.focusNode)
-    ) {
-      alert("본문의 텍스트를 선택해 주세요.");
-      return;
-    }
-
-    if (!window.CSS || !CSS.highlights || !window.Highlight) {
-      alert("Highlighting is not supported in this browser.");
-      return;
-    }
-
-    const selectedRange = selection.getRangeAt(0).cloneRange();
-    const existing = CSS.highlights.get("reading-highlight");
-    const existingRanges = existing ? Array.from(existing) : [];
-
-    const walker = document.createTreeWalker(
-      article,
-      NodeFilter.SHOW_TEXT
-    );
-
-    const textNodes = [];
-    let node;
-
-    while ((node = walker.nextNode())) {
-      textNodes.push(node);
-    }
-
-    function getOffsets(range, textNode) {
-      let start = -1;
-      let end = -1;
-
-      for (let i = 0; i <= textNode.length; i++) {
-        let position;
-
-        try {
-          position = range.comparePoint(textNode, i);
-        } catch (e) {
-          continue;
-        }
-
-        if (position === 0) {
-          if (start === -1) start = i;
-          end = i;
-        }
-      }
-
-      if (start === -1 || end <= start) return null;
-
-      return { start: start, end: end };
-    }
-
-    // 선택 영역의 텍스트 노드별 구간
-    const selectedParts = new Map();
-
-    textNodes.forEach(function (textNode) {
-      const offsets = getOffsets(selectedRange, textNode);
-
-      if (offsets) {
-        selectedParts.set(textNode, offsets);
-      }
-    });
-
-    if (selectedParts.size === 0) return;
-
-    // 선택 영역 전체가 기존 하이라이트로 덮여 있는지 확인
-    let fullyHighlighted = true;
-
-    selectedParts.forEach(function (selected, textNode) {
-      const intervals = [];
-
-      existingRanges.forEach(function (oldRange) {
-        const offsets = getOffsets(oldRange, textNode);
-
-        if (offsets) {
-          intervals.push(offsets);
-        }
+      textElements.forEach(function (element) {
+        originalSizes.set(
+          element,
+          parseFloat(getComputedStyle(element).fontSize)
+        );
       });
 
-      intervals.sort(function (a, b) {
-        return a.start - b.start;
-      });
+      let fontScale = 1;
 
-      let coveredUntil = selected.start;
+      function updateFontSize() {
+        textElements.forEach(function (element) {
+          const originalSize = originalSizes.get(element);
 
-      intervals.forEach(function (interval) {
-        if (interval.start <= coveredUntil) {
-          coveredUntil = Math.max(coveredUntil, interval.end);
-        }
-      });
-
-      if (coveredUntil < selected.end) {
-        fullyHighlighted = false;
+          element.style.setProperty(
+            "font-size",
+            (originalSize * fontScale) + "px",
+            "important"
+          );
+        });
       }
-    });
 
-    const updated = new Highlight();
+      decrease.addEventListener("click", function () {
+        fontScale = Math.max(0.7, fontScale - 0.1);
+        updateFontSize();
+      });
 
-    if (fullyHighlighted) {
+      increase.addEventListener("click", function () {
+        fontScale = Math.min(1.5, fontScale + 0.1);
+        updateFontSize();
+      });
+    }
 
-      // 선택 영역이 전부 기존 하이라이트 안에 있으면 해당 부분만 취소
-      existingRanges.forEach(function (oldRange) {
+    /* Line spacing */
+
+    const lineDecrease = document.getElementById("line-decrease");
+    const lineIncrease = document.getElementById("line-increase");
+
+    if (article && lineDecrease && lineIncrease) {
+
+      let lineSpacing =
+        parseFloat(getComputedStyle(article).lineHeight) /
+        parseFloat(getComputedStyle(article).fontSize);
+
+      if (!Number.isFinite(lineSpacing)) {
+        lineSpacing = 1.8;
+      }
+
+      lineSpacing = Math.max(1.4, Math.min(2.4, lineSpacing));
+
+      function updateLineSpacing() {
+        const elements = article.querySelectorAll(
+          "p, li, blockquote, .footnotes, .footnotes p"
+        );
+
+        article.style.setProperty(
+          "line-height",
+          lineSpacing,
+          "important"
+        );
+
+        elements.forEach(function (element) {
+          element.style.setProperty(
+            "line-height",
+            lineSpacing,
+            "important"
+          );
+        });
+      }
+
+      lineDecrease.addEventListener("click", function () {
+        lineSpacing = Math.max(
+          1.4,
+          Math.round((lineSpacing - 0.1) * 10) / 10
+        );
+        updateLineSpacing();
+      });
+
+      lineIncrease.addEventListener("click", function () {
+        lineSpacing = Math.min(
+          2.4,
+          Math.round((lineSpacing + 0.1) * 10) / 10
+        );
+        updateLineSpacing();
+      });
+    }
+
+    /* Highlight */
+
+    const highlightBtn = document.getElementById("highlight-selection");
+
+    if (highlightBtn) {
+      highlightBtn.addEventListener("click", function () {
+
+        const selection = window.getSelection();
+
+        if (!selection || selection.isCollapsed) {
+          alert("먼저 강조할 텍스트를 선택해 주세요.");
+          return;
+        }
+
+        if (
+          !article ||
+          !article.contains(selection.anchorNode) ||
+          !article.contains(selection.focusNode)
+        ) {
+          alert("본문의 텍스트를 선택해 주세요.");
+          return;
+        }
+
+        if (!window.CSS || !CSS.highlights || !window.Highlight) {
+          alert("Highlighting is not supported in this browser.");
+          return;
+        }
+
+        const selectedRange = selection.getRangeAt(0).cloneRange();
+        const existing = CSS.highlights.get("reading-highlight");
+        const existingRanges = existing ? Array.from(existing) : [];
+
+        const walker = document.createTreeWalker(
+          article,
+          NodeFilter.SHOW_TEXT
+        );
+
+        const textNodes = [];
+        let node;
+
+        while ((node = walker.nextNode())) {
+          textNodes.push(node);
+        }
+
+        function getOffsets(range, textNode) {
+          let start = -1;
+          let end = -1;
+
+          for (let i = 0; i <= textNode.length; i++) {
+            let position;
+
+            try {
+              position = range.comparePoint(textNode, i);
+            } catch (e) {
+              continue;
+            }
+
+            if (position === 0) {
+              if (start === -1) start = i;
+              end = i;
+            }
+          }
+
+          if (start === -1 || end <= start) return null;
+
+          return { start: start, end: end };
+        }
+
+        const selectedParts = new Map();
 
         textNodes.forEach(function (textNode) {
-          const oldOffsets = getOffsets(oldRange, textNode);
+          const offsets = getOffsets(selectedRange, textNode);
 
-          if (!oldOffsets) return;
-
-          const selected = selectedParts.get(textNode);
-
-          if (!selected) {
-            const preserved = document.createRange();
-            preserved.setStart(textNode, oldOffsets.start);
-            preserved.setEnd(textNode, oldOffsets.end);
-            updated.add(preserved);
-            return;
-          }
-
-          const cutStart = Math.max(oldOffsets.start, selected.start);
-          const cutEnd = Math.min(oldOffsets.end, selected.end);
-
-          // 취소 영역 이전 유지
-          if (oldOffsets.start < cutStart) {
-            const before = document.createRange();
-            before.setStart(textNode, oldOffsets.start);
-            before.setEnd(textNode, cutStart);
-            updated.add(before);
-          }
-
-          // 취소 영역 이후 유지
-          if (cutEnd < oldOffsets.end) {
-            const after = document.createRange();
-            after.setStart(textNode, cutEnd);
-            after.setEnd(textNode, oldOffsets.end);
-            updated.add(after);
+          if (offsets) {
+            selectedParts.set(textNode, offsets);
           }
         });
+
+        if (selectedParts.size === 0) return;
+
+        let fullyHighlighted = true;
+
+        selectedParts.forEach(function (selected, textNode) {
+          const intervals = [];
+
+          existingRanges.forEach(function (oldRange) {
+            const offsets = getOffsets(oldRange, textNode);
+
+            if (offsets) {
+              intervals.push(offsets);
+            }
+          });
+
+          intervals.sort(function (a, b) {
+            return a.start - b.start;
+          });
+
+          let coveredUntil = selected.start;
+
+          intervals.forEach(function (interval) {
+            if (interval.start <= coveredUntil) {
+              coveredUntil = Math.max(coveredUntil, interval.end);
+            }
+          });
+
+          if (coveredUntil < selected.end) {
+            fullyHighlighted = false;
+          }
+        });
+
+        const updated = new Highlight();
+
+        if (fullyHighlighted) {
+
+          existingRanges.forEach(function (oldRange) {
+
+            textNodes.forEach(function (textNode) {
+              const oldOffsets = getOffsets(oldRange, textNode);
+
+              if (!oldOffsets) return;
+
+              const selected = selectedParts.get(textNode);
+
+              if (!selected) {
+                const preserved = document.createRange();
+                preserved.setStart(textNode, oldOffsets.start);
+                preserved.setEnd(textNode, oldOffsets.end);
+                updated.add(preserved);
+                return;
+              }
+
+              const cutStart = Math.max(
+                oldOffsets.start,
+                selected.start
+              );
+
+              const cutEnd = Math.min(
+                oldOffsets.end,
+                selected.end
+              );
+
+              if (oldOffsets.start < cutStart) {
+                const before = document.createRange();
+                before.setStart(textNode, oldOffsets.start);
+                before.setEnd(textNode, cutStart);
+                updated.add(before);
+              }
+
+              if (cutEnd < oldOffsets.end) {
+                const after = document.createRange();
+                after.setStart(textNode, cutEnd);
+                after.setEnd(textNode, oldOffsets.end);
+                updated.add(after);
+              }
+            });
+          });
+
+        } else {
+
+          existingRanges.forEach(function (oldRange) {
+            updated.add(oldRange);
+          });
+
+          updated.add(selectedRange);
+        }
+
+        if (updated.size > 0) {
+          CSS.highlights.set("reading-highlight", updated);
+        } else {
+          CSS.highlights.delete("reading-highlight");
+        }
+
+        selection.removeAllRanges();
       });
-
-    } else {
-
-      // 선택 영역 중 하이라이트되지 않은 부분이 있다면
-      // 기존 하이라이트를 유지하면서 선택 영역 전체를 새로 적용
-      existingRanges.forEach(function (oldRange) {
-        updated.add(oldRange);
-      });
-
-      updated.add(selectedRange);
     }
 
-    if (updated.size > 0) {
-      CSS.highlights.set("reading-highlight", updated);
-    } else {
-      CSS.highlights.delete("reading-highlight");
-    }
+    /* Print */
 
-    selection.removeAllRanges();
-  });
-}
-    
     const printBtn = document.getElementById("print-article");
 
     if (printBtn) {
@@ -615,60 +725,3 @@ if (highlightBtn) {
 }
 </style>
 {% endif %}
-
-/* Floating controls wrapper */
-#floating-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 54px;
-  transition: transform 0.35s ease, opacity 0.3s ease;
-}
-
-/* Mobile-only toggle button */
-#floating-controls-toggle {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  {% if page.layout == 'post2' %}
-
-  #floating-controls-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 32px;
-    padding: 0;
-    border: 1px solid #DED6CA;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.88);
-    color: #38332E;
-    font-size: 22px;
-    box-shadow: 0 2px 8px rgba(0,0,0,.08);
-    transition: background 0.2s ease;
-  }
-
-  #floating-controls {
-    transform: translateX(0);
-    opacity: 1;
-  }
-
-  #floating-literature-menu.controls-hidden #floating-controls {
-    transform: translateX(-120vw);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  #floating-controls-toggle span {
-    display: inline-block;
-    transition: transform 0.35s ease;
-  }
-
-  #floating-literature-menu.controls-hidden #floating-controls-toggle span {
-    transform: rotate(180deg);
-  }
-
-  {% endif %}
-}

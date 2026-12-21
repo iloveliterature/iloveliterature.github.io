@@ -251,13 +251,17 @@ body.search-overlay #reading-tools {
     transition: opacity 0.0s ease;
 }
 
-/* Home: Noto Serif KR */
-body.home {
-  font-family: 'Noto Serif KR', serif;
-}
-
-/* Banner는 기존 폰트 유지 */
-body.home .banner,
-body.home .banner * {
-  font-family: inherit;
+body.home,
+body.home p,
+body.home h1,
+body.home h2,
+body.home h3,
+body.home h4,
+body.home h5,
+body.home h6,
+body.home li,
+body.home a,
+body.home span,
+body.home div {
+  font-family: 'Noto Serif KR', serif !important;
 }

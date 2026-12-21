@@ -171,5 +171,24 @@ $(document).ready(function () {
   $(initSearchOverlay);
 })(jQuery);
 
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.btn-search');
+  var wrapper = document.querySelector('.search-wrapper');
+  var form = document.querySelector('.search-form');
 
+  console.log('SEARCH INIT:', !!btn, !!wrapper, !!form);
+
+  if (!btn || !wrapper || !form) return;
+
+  btn.addEventListener('click', function () {
+    console.log('SEARCH CLICKED');
+
+    document.body.classList.add('search-overlay');
+    wrapper.style.display = 'block';
+
+    setTimeout(function () {
+      form.classList.add('active');
+    }, 20);
+  });
+});
 

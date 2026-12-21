@@ -629,3 +629,9 @@ a.post-tag {
     transform: none !important;
     flex: 0 0 auto;
 }
+
+@media (max-width: 768px) {
+    .post-title {
+        font-size: 0.5em !important;
+    }
+}

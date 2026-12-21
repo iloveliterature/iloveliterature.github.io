@@ -251,6 +251,7 @@ body.search-overlay #reading-tools {
     transition: opacity 0.0s ease;
 }
 
+/* Home & About: Noto Serif KR */
 body.home,
 body.home p,
 body.home h1,
@@ -262,6 +263,18 @@ body.home h6,
 body.home li,
 body.home a,
 body.home span,
-body.home div {
+body.home div,
+body.page-about,
+body.page-about p,
+body.page-about h1,
+body.page-about h2,
+body.page-about h3,
+body.page-about h4,
+body.page-about h5,
+body.page-about h6,
+body.page-about li,
+body.page-about a,
+body.page-about span,
+body.page-about div {
   font-family: 'Noto Serif KR', serif !important;
 }

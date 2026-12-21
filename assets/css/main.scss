@@ -476,3 +476,55 @@ a.post-tag {
     }
 }
 
+@media screen and (max-width: 767px) {
+    body.page-home .page-content .wrapper {
+        width: auto;
+        max-width: 100%;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    body.page-home .post-title {
+        font-size: 21px !important;
+        line-height: 1.45;
+    }
+
+    body.page-home .post-subtitle {
+        font-size: 14px !important;
+        line-height: 1.5;
+    }
+
+    body.page-home .post-meta {
+        font-size: 11px !important;
+    }
+
+    body.page-home .post-tags .post-tag {
+        font-size: 12px !important;
+    }
+
+    body.page-home .page-banner {
+        height: 240px !important;
+        min-height: 240px !important;
+        overflow: hidden;
+    }
+
+    body.page-home .page-banner .page-banner-img > div {
+        background-size: cover !important;
+        background-position: center center !important;
+    }
+
+    body.page-home .page-banner .page-banner-img img,
+    body.page-home .page-banner .page-banner-img video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    body.page-home .page-banner-heading {
+        font-size: 26px !important;
+    }
+
+    body.page-home .page-banner-subheading {
+        font-size: 14px !important;
+    }
+}

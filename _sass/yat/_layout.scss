@@ -361,7 +361,7 @@ html {
   .post-tags .post-tag {
     display: inline-block;
     text-decoration: none;
-    font-size: 0.7em !important;
+    font-size: 14px;
     color: #000;
     border: none;
     padding: 2px 4px;
@@ -371,6 +371,7 @@ html {
     &:not(:last-child) {
       margin-right: 8px;
     }
+}
 
     &:hover {
       color: #787878;

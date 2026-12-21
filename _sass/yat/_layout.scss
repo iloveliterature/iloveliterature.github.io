@@ -873,3 +873,19 @@ a:visited .post-badges .post-badge.badge-new {
     }
 }
 
+@include media-query($on-palm) {
+    .page-segments .page-segments-list > li {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .page-segments .post-link {
+        display: block;
+        width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        text-indent: 0 !important;
+        box-sizing: border-box;
+    }
+}
+

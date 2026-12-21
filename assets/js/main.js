@@ -57,62 +57,48 @@ function smoothScrollTo(y, time) {
 }
 
 
-// Search overlay
 $(document).ready(function () {
-  var searchButton = $('.btn-search');
-  var searchWrapper = $('.search-wrapper');
-  var searchForm = $('.search-form');
-  var searchField = $('.search-field');
-  var closeButton = searchWrapper.find('.btn-close');
+  var $button = $('.btn-search');
+  var $wrapper = $('.search-wrapper');
+  var $form = $('.search-form');
+  var $field = $('.search-field');
 
   // Open search
-  searchButton.on('click', function (e) {
+  $button.off('click.search').on('click.search', function (e) {
     e.preventDefault();
 
+    console.log('Opening search');
+
     $('body').addClass('search-overlay');
-    searchWrapper.css('display', 'block');
+    $wrapper.stop(true, true).show();
 
     setTimeout(function () {
-      searchForm.addClass('active');
-      searchField.trigger('focus');
-    }, 10);
+      $form.addClass('active');
+      $field.trigger('focus');
+    }, 20);
   });
 
   // Close search
-  closeButton.on('click', function (e) {
+  $wrapper.find('.btn-close').off('click.search').on('click.search', function (e) {
     e.preventDefault();
 
     $('body').removeClass('search-overlay');
-    searchForm.removeClass('active');
+    $form.removeClass('active');
 
     setTimeout(function () {
-      searchWrapper.css('display', 'none');
+      $wrapper.hide();
     }, 300);
   });
 
-  // Initialize Jekyll search
-  if (
-    searchField.length &&
-    typeof $.fn.simpleJekyllSearch === 'function'
-  ) {
-    searchField.simpleJekyllSearch({
+  // Initialize search
+  if ($field.length && typeof $.fn.simpleJekyllSearch === 'function') {
+    $field.simpleJekyllSearch({
       jsonFile: '/search.json',
       searchResults: '.search-wrapper .results',
       limit: 10
     });
   }
-
-  // Close with Escape key
-  $(document).on('keydown', function (e) {
-    if (e.key === 'Escape') {
-      $('body').removeClass('search-overlay');
-      searchForm.removeClass('active');
-
-      setTimeout(function () {
-        searchWrapper.css('display', 'none');
-      }, 300);
-    }
-  });
 });
+
 
 

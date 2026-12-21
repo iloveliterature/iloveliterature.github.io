@@ -382,7 +382,8 @@ if (article && lineDecrease && lineIncrease) {
     updateLineSpacing();
   });
 }
-const highlightBtn = document.getElementById("highlight-selection");
+
+    const highlightBtn = document.getElementById("highlight-selection");
 
 if (highlightBtn) {
   highlightBtn.addEventListener("click", function () {
@@ -407,65 +408,55 @@ if (highlightBtn) {
       return;
     }
 
-    const selectedRange = selection.getRangeAt(0).cloneRange();
+    const selected = selection.getRangeAt(0).cloneRange();
     const existing = CSS.highlights.get("reading-highlight");
     const updated = new Highlight();
 
-    let hasOverlap = false;
+    const START_TO_START = Range.START_TO_START;
+    const END_TO_END = Range.END_TO_END;
 
-    function isBefore(a, b) {
-      return a.compareBoundaryPoints(Range.END_TO_START, b) <= 0;
-    }
-
-    function isAfter(a, b) {
-      return a.compareBoundaryPoints(Range.START_TO_END, b) >= 0;
-    }
+    let overlaps = false;
 
     if (existing) {
-      Array.from(existing).forEach(function (oldRange) {
+      Array.from(existing).forEach(function (old) {
 
-        if (isBefore(oldRange, selectedRange) ||
-            isAfter(oldRange, selectedRange)) {
-          updated.add(oldRange);
+        const oldBeforeSelected =
+          old.compareBoundaryPoints(Range.END_TO_START, selected) <= 0;
+
+        const oldAfterSelected =
+          old.compareBoundaryPoints(Range.START_TO_END, selected) >= 0;
+
+        if (oldBeforeSelected || oldAfterSelected) {
+          updated.add(old);
           return;
         }
 
-        hasOverlap = true;
+        overlaps = true;
 
-        // 선택 영역 이전 부분
-        if (oldRange.compareBoundaryPoints(
-          Range.START_TO_START, selectedRange
-        ) < 0) {
-          const before = oldRange.cloneRange();
-          before.setEnd(
-            selectedRange.startContainer,
-            selectedRange.startOffset
-          );
+        // 기존 하이라이트의 앞부분 유지
+        if (old.compareBoundaryPoints(START_TO_START, selected) < 0) {
+          const before = old.cloneRange();
+          before.setEnd(selected.startContainer, selected.startOffset);
 
           if (!before.collapsed) updated.add(before);
         }
 
-        // 선택 영역 이후 부분
-        if (oldRange.compareBoundaryPoints(
-          Range.END_TO_END, selectedRange
-        ) > 0) {
-          const after = oldRange.cloneRange();
-          after.setStart(
-            selectedRange.endContainer,
-            selectedRange.endOffset
-          );
+        // 기존 하이라이트의 뒷부분 유지
+        if (old.compareBoundaryPoints(END_TO_END, selected) > 0) {
+          const after = old.cloneRange();
+          after.setStart(selected.endContainer, selected.endOffset);
 
           if (!after.collapsed) updated.add(after);
         }
       });
     }
 
-    // 기존 하이라이트와 겹치지 않으면 새로 추가
-    if (!hasOverlap) {
-      updated.add(selectedRange);
+    // 겹치는 하이라이트가 없다면 새로 추가
+    if (!overlaps) {
+      updated.add(selected);
     }
 
-    if (updated.size > 0) {
+    if (updated.size) {
       CSS.highlights.set("reading-highlight", updated);
     } else {
       CSS.highlights.delete("reading-highlight");
@@ -474,7 +465,6 @@ if (highlightBtn) {
     selection.removeAllRanges();
   });
 }
-
     const printBtn = document.getElementById("print-article");
 
     if (printBtn) {

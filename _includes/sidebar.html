@@ -382,7 +382,7 @@ if (article && lineDecrease && lineIncrease) {
     updateLineSpacing();
   });
 }
-    const highlightBtn = document.getElementById("highlight-selection");
+const highlightBtn = document.getElementById("highlight-selection");
 
 if (highlightBtn) {
   highlightBtn.addEventListener("click", function () {
@@ -393,8 +393,11 @@ if (highlightBtn) {
       return;
     }
 
-    if (!article || !article.contains(selection.anchorNode) ||
-        !article.contains(selection.focusNode)) {
+    if (
+      !article ||
+      !article.contains(selection.anchorNode) ||
+      !article.contains(selection.focusNode)
+    ) {
       alert("본문의 텍스트를 선택해 주세요.");
       return;
     }
@@ -404,70 +407,66 @@ if (highlightBtn) {
       return;
     }
 
-    const range = selection.getRangeAt(0).cloneRange();
+    const selectedRange = selection.getRangeAt(0).cloneRange();
     const existing = CSS.highlights.get("reading-highlight");
+    const updated = new Highlight();
 
-    if (!existing || existing.size === 0) {
-      const highlights = new Highlight();
-      highlights.add(range);
-      CSS.highlights.set("reading-highlight", highlights);
+    let hasOverlap = false;
 
-      selection.removeAllRanges();
-      return;
+    function isBefore(a, b) {
+      return a.compareBoundaryPoints(Range.END_TO_START, b) <= 0;
     }
 
-    const updatedHighlights = new Highlight();
-
-    let overlaps = false;
-
-    Array.from(existing).forEach(function (oldRange) {
-      const startToEnd = oldRange.compareBoundaryPoints(
-        Range.START_TO_END, range
-      );
-
-      const endToStart = oldRange.compareBoundaryPoints(
-        Range.END_TO_START, range
-      );
-
-      // 두 범위가 겹치지 않는 경우 기존 하이라이트 유지
-      if (startToEnd >= 0 || endToStart <= 0) {
-        updatedHighlights.add(oldRange);
-        return;
-      }
-
-      overlaps = true;
-
-      // 선택 영역 이전의 하이라이트 유지
-      if (oldRange.compareBoundaryPoints(
-        Range.START_TO_START, range
-      ) < 0) {
-        const before = oldRange.cloneRange();
-        before.setEnd(range.startContainer, range.startOffset);
-
-        if (!before.collapsed) {
-          updatedHighlights.add(before);
-        }
-      }
-
-      // 선택 영역 이후의 하이라이트 유지
-      if (oldRange.compareBoundaryPoints(
-        Range.END_TO_END, range
-      ) > 0) {
-        const after = oldRange.cloneRange();
-        after.setStart(range.endContainer, range.endOffset);
-
-        if (!after.collapsed) {
-          updatedHighlights.add(after);
-        }
-      }
-    });
-
-    if (!overlaps) {
-      updatedHighlights.add(range);
+    function isAfter(a, b) {
+      return a.compareBoundaryPoints(Range.START_TO_END, b) >= 0;
     }
 
-    if (updatedHighlights.size > 0) {
-      CSS.highlights.set("reading-highlight", updatedHighlights);
+    if (existing) {
+      Array.from(existing).forEach(function (oldRange) {
+
+        if (isBefore(oldRange, selectedRange) ||
+            isAfter(oldRange, selectedRange)) {
+          updated.add(oldRange);
+          return;
+        }
+
+        hasOverlap = true;
+
+        // 선택 영역 이전 부분
+        if (oldRange.compareBoundaryPoints(
+          Range.START_TO_START, selectedRange
+        ) < 0) {
+          const before = oldRange.cloneRange();
+          before.setEnd(
+            selectedRange.startContainer,
+            selectedRange.startOffset
+          );
+
+          if (!before.collapsed) updated.add(before);
+        }
+
+        // 선택 영역 이후 부분
+        if (oldRange.compareBoundaryPoints(
+          Range.END_TO_END, selectedRange
+        ) > 0) {
+          const after = oldRange.cloneRange();
+          after.setStart(
+            selectedRange.endContainer,
+            selectedRange.endOffset
+          );
+
+          if (!after.collapsed) updated.add(after);
+        }
+      });
+    }
+
+    // 기존 하이라이트와 겹치지 않으면 새로 추가
+    if (!hasOverlap) {
+      updated.add(selectedRange);
+    }
+
+    if (updated.size > 0) {
+      CSS.highlights.set("reading-highlight", updated);
     } else {
       CSS.highlights.delete("reading-highlight");
     }

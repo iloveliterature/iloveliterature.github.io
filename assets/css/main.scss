@@ -289,3 +289,19 @@ body.page-about main.page-content h6 {
     font-style: normal;
     font-weight: 900 !important;
 }
+
+/* Home post metadata */
+.post-meta {
+    font-size: 15px !important;
+    line-height: 1.8;
+}
+
+.post-meta i {
+    font-size: 15px !important;
+    margin-right: 4px;
+}
+
+.post-meta time,
+.post-meta span {
+    font-size: inherit !important;
+}

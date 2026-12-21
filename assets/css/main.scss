@@ -251,14 +251,21 @@ body.search-overlay #reading-tools {
     transition: opacity 0.0s ease;
 }
 
-/* Home & About: Noto Serif KR */
-body.page-home main.page-content,
-body.page-about main.page-content {
+body.page-home main.page-content p,
+body.page-home main.page-content h1,
+body.page-home main.page-content h2,
+body.page-home main.page-content h3,
+body.page-home main.page-content h4,
+body.page-home main.page-content h5,
+body.page-home main.page-content h6,
+body.page-home main.page-content li,
+body.page-about main.page-content p,
+body.page-about main.page-content h1,
+body.page-about main.page-content h2,
+body.page-about main.page-content h3,
+body.page-about main.page-content h4,
+body.page-about main.page-content h5,
+body.page-about main.page-content h6,
+body.page-about main.page-content li {
     font-family: 'Noto Serif KR', serif !important;
 }
-
-body.page-home main.page-content *:not(i):not(.fa):not([class*="icon"]),
-body.page-about main.page-content *:not(i):not(.fa):not([class*="icon"]) {
-    font-family: 'Noto Serif KR', serif !important;
-}
-

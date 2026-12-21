@@ -94,9 +94,11 @@ $(document).ready(function () {
   // Initialize search
   if ($field.length && typeof $.fn.simpleJekyllSearch === 'function') {
     $field.simpleJekyllSearch({
-      jsonFile: '/search.json',
-      searchResults: '.search-wrapper .results',
-      limit: 10
+  jsonFile: '/search.json',
+  searchResults: '.search-wrapper .results',
+  searchResultsTitle: '<h4>검색 결과</h4>',
+  noResults: '<p>검색 결과가 없습니다.<br/><small>다른 검색어로 다시 시도해 보세요.</small></p>',
+  limit: 10
     });
   }
 });
@@ -160,10 +162,12 @@ $(document).ready(function () {
       !$field.data('searchInitialized')
     ) {
       $field.simpleJekyllSearch({
-        jsonFile: '/search.json',
-        searchResults: '.search-wrapper .results',
-        limit: 10
-      });
+  jsonFile: '/search.json',
+  searchResults: '.search-wrapper .results',
+  searchResultsTitle: '<h4>검색 결과</h4>',
+  noResults: '<p>검색 결과가 없습니다.<br/><small>다른 검색어로 다시 시도해 보세요.</small></p>',
+  limit: 10
+});
 
       $field.data('searchInitialized', true);
     }

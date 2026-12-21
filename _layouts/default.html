@@ -9,6 +9,13 @@
 
   <body class="{% if page.url == '/' %}page-home{% elsif page.url contains 'about' %}page-about{% endif %}">
 
+    <style>
+  main.page-content,
+  main.page-content * {
+    font-family: 'Noto Serif KR', serif !important;
+  }
+</style>
+
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 
   {%- include views/header.html -%}

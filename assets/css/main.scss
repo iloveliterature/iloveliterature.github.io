@@ -425,7 +425,48 @@ a.post-tag {
     }
 }
 
+@media screen and (max-width: 767px) {
+    .sidebar {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
 
+@media screen and (max-width: 767px) {
 
+    /* Post title */
+    .post-title {
+        font-size: 21px !important;
+        line-height: 1.4;
+    }
+
+    /* Post subtitle */
+    .post-subtitle {
+        font-size: 15px !important;
+        line-height: 1.5;
+    }
+
+    /* Post metadata */
+    .post-meta {
+        font-size: 12px !important;
+        line-height: 1.7;
+    }
+
+    .post-meta i {
+        font-size: 12px !important;
+    }
+
+    /* Tags */
+    .post-tags .post-tag {
+        font-size: 12px !important;
+        margin-right: 4px;
+    }
+
+    /* Post spacing */
+    .post-header {
+        margin-bottom: 20px;
+    }
+}
 
 

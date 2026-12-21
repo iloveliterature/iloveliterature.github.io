@@ -316,13 +316,13 @@ if (article && decrease && increase) {
         const selection = window.getSelection();
 
         if (!selection || selection.isCollapsed) {
-          alert("Please select text to highlight.");
+          alert("먼저 강조할 텍스트를 선택해 주세요.");
           return;
         }
 
         if (!article || !article.contains(selection.anchorNode) ||
             !article.contains(selection.focusNode)) {
-          alert("강조할 텍스트를 선택하세요!");
+          alert("본문의 텍스트를 선택해 주세요.");
           return;
         }
 

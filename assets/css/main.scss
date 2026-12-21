@@ -661,3 +661,21 @@ a.post-tag {
         line-height: 1.35 !important;
     }
 }
+
+@media screen and (max-width: 767px) {
+    .page-segments-list > h2.segment-name {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        white-space: nowrap;
+    }
+
+    .page-segments-list > h2.segment-name::before,
+    .page-segments-list > h2.segment-name::after {
+        content: "|";
+        flex: 0 0 auto;
+    }
+}

@@ -274,3 +274,10 @@ body.page-about main.page-content h5,
 body.page-about main.page-content h6 {
     font-family: 'Noto Serif KR', serif !important;
 }
+
+/* Restore Font Awesome 4 icons */
+.post-meta .fa {
+    font-family: FontAwesome !important;
+    font-style: normal;
+    font-weight: normal;
+}

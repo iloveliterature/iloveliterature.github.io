@@ -327,3 +327,105 @@ a.post-tag {
     font-weight: 500 !important;
     line-height: 2 !important;
 }
+
+
+
+
+/* ========================================
+   Mobile Responsive Design
+======================================== */
+
+@media screen and (max-width: 767px) {
+
+    /* Global */
+    body {
+        font-size: 16px;
+        overflow-x: hidden;
+    }
+
+    .wrapper {
+        width: auto !important;
+        max-width: 100% !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    /* Header */
+    .site-header .wrapper {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .logo-image {
+        max-width: 150px;
+        height: auto;
+    }
+
+    /* Banner */
+    .page-banner {
+        min-height: 220px !important;
+        height: auto !important;
+    }
+
+    .page-banner-heading {
+        font-size: 28px !important;
+    }
+
+    .page-banner-subheading {
+        font-size: 16px !important;
+    }
+
+    /* Main content */
+    .page-content {
+        padding-top: 24px !important;
+    }
+
+    .post-title {
+        font-size: 25px !important;
+        line-height: 1.5 !important;
+    }
+
+    .post-subtitle {
+        font-size: 17px !important;
+    }
+
+    /* Post metadata */
+    .post-meta {
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+    }
+
+    .post-meta i {
+        font-size: 13px !important;
+    }
+
+    /* Tags */
+    a.post-tag {
+        font-size: 18px !important;
+        line-height: 1.8 !important;
+    }
+
+    /* Footer */
+    .site-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Images */
+    .page-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Tables */
+    .page-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+
+
+
+

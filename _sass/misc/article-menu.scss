@@ -59,17 +59,3 @@
     }
   }
 }
-
-/* Hide floating controls visually when search overlay is open */
-body.search-overlay #floating-literature-menu,
-body.search-overlay #reading-tools {
-    opacity: 0.15;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-/* Restore floating controls when search overlay is closed */
-#floating-literature-menu,
-#reading-tools {
-    transition: opacity 0.3s ease;
-}

@@ -273,6 +273,30 @@
 
     wrapper.dataset.menuReady = "true";
 
+    // Mobile floating controls toggle
+const controlsToggle = document.getElementById("floating-controls-toggle");
+
+if (controlsToggle) {
+  controlsToggle.addEventListener("click", function (event) {
+    event.stopPropagation();
+
+    const isHidden = wrapper.classList.toggle("controls-hidden");
+
+    controlsToggle.setAttribute("aria-expanded", String(!isHidden));
+    controlsToggle.setAttribute(
+      "aria-label",
+      isHidden ? "Show floating controls" : "Hide floating controls"
+    );
+
+    controlsToggle.querySelector("span").textContent = "‹";
+
+    // Close menu panel when hiding controls
+    if (isHidden) {
+      closeMenu();
+    }
+  });
+}
+
     function closeMenu() {
       panel.classList.remove("active");
       btn.setAttribute("aria-expanded", "false");
@@ -591,3 +615,60 @@ if (highlightBtn) {
 }
 </style>
 {% endif %}
+
+/* Floating controls wrapper */
+#floating-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 54px;
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+/* Mobile-only toggle button */
+#floating-controls-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  {% if page.layout == 'post2' %}
+
+  #floating-controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #DED6CA;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #38332E;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    transition: background 0.2s ease;
+  }
+
+  #floating-controls {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  #floating-literature-menu.controls-hidden #floating-controls {
+    transform: translateX(-120vw);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #floating-controls-toggle span {
+    display: inline-block;
+    transition: transform 0.35s ease;
+  }
+
+  #floating-literature-menu.controls-hidden #floating-controls-toggle span {
+    transform: rotate(180deg);
+  }
+
+  {% endif %}
+}

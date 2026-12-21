@@ -531,20 +531,39 @@ a.post-tag {
 
 #floating-controls-toggle {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
+
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    height: 36px;
+    box-sizing: border-box;
+
+    padding: 0 5px;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 #floating-controls-toggle .toggle-arrow {
+    display: inline-block;
+    flex: 0 0 auto;
     font-size: 20px;
     line-height: 1;
+    transform: none !important;
 }
 
 #floating-controls-toggle .toggle-label {
-    font-size: 9px;
+    display: inline-block;
+    flex: 0 1 auto;
+    font-size: 8px;
     font-weight: 600;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    white-space: nowrap;
+    transform: none !important;
 }
 
 @media screen and (max-width: 767px) {
@@ -575,4 +594,37 @@ a.post-tag {
     .page-banner .page-banner-img img {
         max-width: 100%;
     }
+}
+
+@media screen and (max-width: 767px) {
+    body.page-home .post-title {
+        font-size: 19px !important;
+        line-height: 1.4 !important;
+    }
+
+    body.page-home .post-subtitle {
+        font-size: 13px !important;
+    }
+}
+
+#floating-controls-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 5px;
+    overflow: hidden;
+}
+
+#floating-controls-toggle .toggle-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+    transform: none !important;
 }

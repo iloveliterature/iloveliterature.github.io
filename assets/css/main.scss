@@ -688,3 +688,63 @@ body.page-home .post-list,
 body.page-home .post-item {
     display: none !important;
 }
+
+
+/* ========================================
+   Homepage: Full-screen banner
+======================================== */
+
+body.page-home {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Full-screen hero */
+body.page-home .page-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* Banner image */
+body.page-home .page-banner .page-banner-img,
+body.page-home .page-banner .page-banner-img > div {
+    width: 100%;
+    height: 100%;
+}
+
+/* Banner title */
+body.page-home .page-banner-heading {
+    position: relative;
+    z-index: 2;
+}
+
+/* Footer: overlay inside banner */
+body.page-home .site-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    opacity: 0.2;
+    z-index: 3;
+}
+
+/* Footer text */
+body.page-home .site-footer * {
+    color: #333 !important;
+}
+
+/* Remove extra homepage spacing */
+body.page-home main.page-content {
+    margin-top: 0;
+    padding-top: 0;
+}

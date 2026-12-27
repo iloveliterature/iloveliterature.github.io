@@ -61,15 +61,16 @@
 
 #floating-literature-menu {
   position: fixed;
-  top: 50%;
-  left: 24px;
-  transform: translateY(-50%);
+  top: 26px;
+  right: 76px;
+  left: auto;
+  transform: none;
   z-index: 2147483647;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: 76px;
+  width: 54px;
 }
 
 #floating-controls {
@@ -148,8 +149,9 @@
 
 #floating-menu-panel {
   position: absolute;
-  top: 50%;
-  left: 68px;
+  top: 64px;
+  right: 0;
+  left: auto;
   width: 220px;
   box-sizing: border-box;
   padding: 24px 22px;
@@ -161,7 +163,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate(-8px,-50%);
+  transform: translateY(-8px);
   transition: .3s;
 }
 
@@ -169,7 +171,7 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(0,-50%);
+  transform: translateY(0);
 }
 
 #floating-menu-panel .sidebar-heading {

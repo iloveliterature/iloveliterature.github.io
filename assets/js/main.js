@@ -252,3 +252,246 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.querySelector(
+        "body.page-home .page-banner"
+    );
+
+    if (!banner) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    // Remove previous canvas if present
+    const previous = banner.querySelector("#literary-particles");
+    if (previous) previous.remove();
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "literary-particles";
+    banner.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+
+    const literaryWords = [
+        "문학", "돌봄", "소설", "시",
+        "젠더", "읽기", "쓰기", "질문"
+    ];
+
+    const mouse = {
+        x: -1000,
+        y: -1000,
+        active: false
+    };
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationFrame;
+
+    const PARTICLE_COUNT = 38;
+    const CONNECTION_DISTANCE = 190;
+    const MOUSE_RADIUS = 170;
+
+    function createParticle() {
+        const word = literaryWords[
+            Math.floor(Math.random() * literaryWords.length)
+        ];
+
+        return {
+            word: word,
+            x: Math.random() * width,
+            y: Math.random() * height,
+
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+
+            size: Math.random() * 13 + 11,
+            opacity: Math.random() * 0.22 + 0.10,
+
+            rotation: (Math.random() - 0.5) * 0.25,
+            rotationSpeed: (Math.random() - 0.5) * 0.0008,
+
+            phase: Math.random() * Math.PI * 2
+        };
+    }
+
+    function resize() {
+        const rect = banner.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = rect.width;
+        height = rect.height;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles = Array.from(
+            { length: PARTICLE_COUNT },
+            createParticle
+        );
+    }
+
+    function updateParticle(p, time) {
+        // Gentle floating motion
+        p.vx += Math.sin(time * 0.0004 + p.phase) * 0.001;
+        p.vy += Math.cos(time * 0.00035 + p.phase) * 0.001;
+
+        // Mouse repulsion
+        const dx = p.x - mouse.x;
+        const dy = p.y - mouse.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (mouse.active && distance < MOUSE_RADIUS && distance > 0) {
+            const force = (MOUSE_RADIUS - distance) / MOUSE_RADIUS;
+
+            p.vx += (dx / distance) * force * 0.045;
+            p.vy += (dy / distance) * force * 0.045;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Natural friction
+        p.vx *= 0.992;
+        p.vy *= 0.992;
+
+        // Rotation
+        p.rotation += p.rotationSpeed;
+
+        // Keep particles inside the banner
+        const margin = 60;
+
+        if (p.x < margin) p.vx += 0.003;
+        if (p.x > width - margin) p.vx -= 0.003;
+        if (p.y < margin) p.vy += 0.003;
+        if (p.y > height - margin) p.vy -= 0.003;
+    }
+
+    function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const a = particles[i];
+                const b = particles[j];
+
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < CONNECTION_DISTANCE) {
+                    const opacity =
+                        (1 - distance / CONNECTION_DISTANCE) * 0.16;
+
+                    // Curved flowing lines
+                    const mx = (a.x + b.x) / 2;
+                    const my = (a.y + b.y) / 2;
+
+                    const bend = Math.sin(
+                        performance.now() * 0.0005 + i
+                    ) * 13;
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.quadraticCurveTo(
+                        mx + bend,
+                        my - bend,
+                        b.x,
+                        b.y
+                    );
+
+                    ctx.strokeStyle =
+                        `rgba(255,255,255,${opacity})`;
+
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function drawParticles(time) {
+        particles.forEach(p => {
+            ctx.save();
+
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            ctx.font =
+                `300 ${p.size}px "Noto Serif KR", Georgia, serif`;
+
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            const opacity =
+                p.opacity +
+                Math.sin(time * 0.001 + p.phase) * 0.035;
+
+            ctx.fillStyle =
+                `rgba(255,255,255,${Math.max(0, opacity)})`;
+
+            ctx.fillText(p.word, 0, 0);
+
+            ctx.restore();
+        });
+    }
+
+    function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => updateParticle(p, time));
+
+        drawConnections();
+        drawParticles(time);
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    // Mouse interaction
+    banner.addEventListener("mousemove", function (e) {
+        const rect = banner.getBoundingClientRect();
+
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+    });
+
+    banner.addEventListener("mouseleave", function () {
+        mouse.active = false;
+        mouse.x = -1000;
+        mouse.y = -1000;
+    });
+
+    // Touch interaction
+    banner.addEventListener("touchmove", function (e) {
+        const rect = banner.getBoundingClientRect();
+        const touch = e.touches[0];
+
+        mouse.x = touch.clientX - rect.left;
+        mouse.y = touch.clientY - rect.top;
+        mouse.active = true;
+    }, { passive: true });
+
+    banner.addEventListener("touchend", function () {
+        mouse.active = false;
+    });
+
+    // Pause when page is hidden
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            cancelAnimationFrame(animationFrame);
+        } else {
+            animationFrame = requestAnimationFrame(animate);
+        }
+    });
+
+    resize();
+    animate(0);
+
+    window.addEventListener("resize", resize);
+});
+
+

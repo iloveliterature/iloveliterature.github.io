@@ -857,10 +857,6 @@ body.page-home .page-banner {
     overflow: hidden;
 }
 
-body.page-home .page-banner > div[style*="background-image"] {
-    z-index: -1 !important;
-}
-
 body.page-home #literary-particles {
     position: absolute;
     inset: 0;
@@ -889,3 +885,27 @@ body.page-home .page-banner-subheading {
     }
 }
 
+
+
+body.page-home .page-banner {
+    position: relative;
+    isolation: isolate;
+}
+
+body.page-home .page-banner .page-banner-img {
+    position: absolute;
+    inset: 0;
+    z-index: -1 !important;
+}
+
+body.page-home .page-banner #literary-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1 !important;
+    pointer-events: none;
+}
+
+body.page-home .page-banner .wrapper {
+    position: relative;
+    z-index: 2;
+}

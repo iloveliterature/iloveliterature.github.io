@@ -843,3 +843,45 @@ body.page-home .page-banner:hover::after {
     }
 }
 
+
+
+
+/* ========================================
+   LITERARY BACKGROUND ANIMATION
+======================================== */
+
+body.page-home .page-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#literary-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+body.page-home .page-banner-heading,
+body.page-home .page-banner-subheading {
+    position: relative;
+    z-index: 4;
+}
+
+/* Keep animation subtle on mobile */
+@media (max-width: 768px) {
+    #literary-particles {
+        opacity: 0.55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #literary-particles {
+        display: none;
+    }
+}
+

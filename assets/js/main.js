@@ -198,3 +198,80 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 console.log("MY MAIN.JS FINISHED");
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.querySelector(
+        "body.page-home .page-banner"
+    );
+
+    if (!banner) return;
+
+    const heading = banner.querySelector(
+        ".page-banner-heading"
+    );
+
+    const subtitle = banner.querySelector(
+        ".page-banner-subheading"
+    );
+
+    // Mouse-following glow
+    banner.addEventListener("mousemove", function (e) {
+        const rect = banner.getBoundingClientRect();
+
+        banner.style.setProperty(
+            "--glow-x",
+            (e.clientX - rect.left) + "px"
+        );
+
+        banner.style.setProperty(
+            "--glow-y",
+            (e.clientY - rect.top) + "px"
+        );
+    });
+
+    // Hover interaction for READ · THINK · WRITE
+    if (subtitle) {
+        const words = subtitle.querySelectorAll("span");
+
+        words.forEach(function (word) {
+            word.style.transition =
+                "opacity .35s ease, transform .35s ease";
+
+            word.addEventListener("mouseenter", function () {
+                words.forEach(function (other) {
+                    other.style.opacity =
+                        other === word ? "1" : ".35";
+                });
+
+                word.style.transform = "translateY(-3px)";
+            });
+
+            word.addEventListener("mouseleave", function () {
+                words.forEach(function (other) {
+                    other.style.opacity = "1";
+                    other.style.transform = "translateY(0)";
+                });
+            });
+        });
+    }
+
+    // Fade banner text on scroll
+    window.addEventListener("scroll", function () {
+        const fade = Math.max(
+            0,
+            1 - window.scrollY / 400
+        );
+
+        if (heading) {
+            heading.style.opacity = fade;
+        }
+
+        if (subtitle) {
+            subtitle.style.opacity = fade;
+        }
+    }, { passive: true });
+});
+

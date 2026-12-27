@@ -679,3 +679,12 @@ a.post-tag {
         flex: 0 0 auto;
     }
 }
+
+
+/* Homepage: hide post list, keep banner */
+body.page-home .page-segments,
+body.page-home .page-segments-list,
+body.page-home .post-list,
+body.page-home .post-item {
+    display: none !important;
+}

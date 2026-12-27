@@ -748,3 +748,82 @@ body.page-home main.page-content {
     margin-top: 0;
     padding-top: 0;
 }
+
+
+
+/* ========================================
+   LITERARY MOMENTS INTERACTION
+======================================== */
+
+/* Title interaction */
+body.page-home .page-banner-heading {
+    font-weight: 400 !important;
+    letter-spacing: 0.045em;
+    transition: letter-spacing 0.5s ease, opacity 0.5s ease;
+}
+
+body.page-home .page-banner-heading:hover {
+    letter-spacing: 0.075em;
+}
+
+/* Subtitle interaction */
+body.page-home .page-banner-subheading {
+    transition: opacity 0.4s ease;
+}
+
+body.page-home .page-banner-subheading:hover {
+    opacity: 0.65;
+}
+
+/* Banner glow */
+body.page-home .page-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+body.page-home .page-banner::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.22) 0%,
+        rgba(255,255,255,0.08) 40%,
+        transparent 75%
+    );
+    left: var(--glow-x, 50%);
+    top: var(--glow-y, 50%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 2;
+}
+
+body.page-home .page-banner:hover::after {
+    opacity: 1;
+}
+
+/* Scroll fade */
+body.page-home .page-banner-heading,
+body.page-home .page-banner-subheading {
+    will-change: opacity, transform;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    body.page-home .page-banner::after {
+        display: none;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body.page-home .page-banner-heading,
+    body.page-home .page-banner-subheading {
+        transition: none;
+    }
+}
+

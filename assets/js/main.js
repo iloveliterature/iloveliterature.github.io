@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
             vy: (Math.random() - 0.5) * 0.35,
 
             size: Math.random() * 13 + 11,
-            opacity: Math.random() * 0.22 + 0.10,
+            opacity: Math.random() * 0.30 + 0.35,
 
             rotation: (Math.random() - 0.5) * 0.25,
             rotationSpeed: (Math.random() - 0.5) * 0.0008,
@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     );
 
                     ctx.strokeStyle =
-                        `rgba(255,255,255,${opacity})`;
+                        `rgba(40,40,40,${opacity})`;
 
                     ctx.lineWidth = 0.7;
                     ctx.stroke();
@@ -431,7 +431,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 Math.sin(time * 0.001 + p.phase) * 0.035;
 
             ctx.fillStyle =
-                `rgba(255,255,255,${Math.max(0, opacity)})`;
+                `rgba(25,25,25,${Math.max(0, opacity)})`;
 
             ctx.fillText(p.word, 0, 0);
 

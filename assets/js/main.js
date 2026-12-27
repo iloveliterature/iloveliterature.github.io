@@ -201,7 +201,6 @@ console.log("MY MAIN.JS FINISHED");
 
 
 
-
 document.addEventListener("DOMContentLoaded", function () {
     const banner = document.querySelector(
         "body.page-home .page-banner"
@@ -209,13 +208,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!banner) return;
 
-    const heading = banner.querySelector(
-        ".page-banner-heading"
-    );
-
-    const subtitle = banner.querySelector(
-        ".page-banner-subheading"
-    );
+    const heading = banner.querySelector(".page-banner-heading");
+    const subtitle = banner.querySelector(".page-banner-subheading");
 
     // Mouse-following glow
     banner.addEventListener("mousemove", function (e) {
@@ -223,55 +217,38 @@ document.addEventListener("DOMContentLoaded", function () {
 
         banner.style.setProperty(
             "--glow-x",
-            (e.clientX - rect.left) + "px"
+            `${e.clientX - rect.left}px`
         );
 
         banner.style.setProperty(
             "--glow-y",
-            (e.clientY - rect.top) + "px"
+            `${e.clientY - rect.top}px`
         );
     });
 
-    // Hover interaction for READ · THINK · WRITE
-    if (subtitle) {
-        const words = subtitle.querySelectorAll("span");
+    // Heading subtle movement
+    if (heading) {
+        banner.addEventListener("mousemove", function (e) {
+            const rect = banner.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-        words.forEach(function (word) {
-            word.style.transition =
-                "opacity .35s ease, transform .35s ease";
+            heading.style.transform =
+                `translate(${x * 5}px, ${y * 5}px)`;
+        });
 
-            word.addEventListener("mouseenter", function () {
-                words.forEach(function (other) {
-                    other.style.opacity =
-                        other === word ? "1" : ".35";
-                });
-
-                word.style.transform = "translateY(-3px)";
-            });
-
-            word.addEventListener("mouseleave", function () {
-                words.forEach(function (other) {
-                    other.style.opacity = "1";
-                    other.style.transform = "translateY(0)";
-                });
-            });
+        banner.addEventListener("mouseleave", function () {
+            heading.style.transform = "translate(0, 0)";
         });
     }
 
-    // Fade banner text on scroll
+    // Scroll fade
     window.addEventListener("scroll", function () {
-        const fade = Math.max(
-            0,
-            1 - window.scrollY / 400
-        );
+        const opacity = Math.max(0, 1 - window.scrollY / 450);
 
-        if (heading) {
-            heading.style.opacity = fade;
-        }
-
-        if (subtitle) {
-            subtitle.style.opacity = fade;
-        }
+        if (heading) heading.style.opacity = opacity;
+        if (subtitle) subtitle.style.opacity = opacity;
     }, { passive: true });
 });
+
 

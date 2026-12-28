@@ -417,23 +417,25 @@ a.post-tag {
     }
 
     /* Footer */
-    .site-footer {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
+.site-footer {
+    padding: 10px 25px !important;
+    text-align: right !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
 
-    /* Images */
-    .page-content img {
-        max-width: 100%;
-        height: auto;
-    }
+/* Images */
+.page-content img {
+    max-width: 100%;
+    height: auto;
+}
 
-    /* Tables */
-    .page-content table {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-    }
+/* Tables */
+.page-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
 }
 
 @media screen and (max-width: 767px) {

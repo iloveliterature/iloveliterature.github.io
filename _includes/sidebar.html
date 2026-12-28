@@ -1,7 +1,7 @@
 
 <div id="floating-literature-menu">
 
-  {% if page.layout == 'post2' %}
+  {% if page.layout == 'post' %}
   <button id="floating-controls-toggle"
           type="button"
           aria-label="Hide floating controls"
@@ -35,7 +35,7 @@
       <a href="{{ '/tags.html' | relative_url }}">기획비평</a>
     </nav>
 
-    {% if page.layout == 'post2' %}
+    {% if page.layout == 'post' %}
     <div id="reading-tools">
       <button id="font-decrease" type="button" aria-label="Decrease font size">A−</button>
       <button id="font-increase" type="button" aria-label="Increase font size">A+</button>
@@ -387,7 +387,7 @@
     width: 200px;
   }
 
-  {% if page.layout == 'post2' %}
+  {% if page.layout == 'post' %}
 
   #floating-controls-toggle {
     display: flex;
@@ -1007,7 +1007,7 @@ function closeArchive() {
 </script>
 
 
-{% if page.layout == 'post2' %}
+{% if page.layout == 'post' %}
 <style>
 ::highlight(reading-highlight) {
   background-color: #F5E6A8;

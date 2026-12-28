@@ -21,24 +21,24 @@ sidebar: archive-list
 
     {% assign season_posts = all_posts | where: "subcategories", season %}
 
-    {% capture category_string -%}
-      {%- for post in season_posts -%}
-        {%- assign full_category = post.categories | join: "/" -%}
-        {{- full_category -}}||
-      {%- endfor -%}
-    {%- endcapture %}
-
-    {% assign categories = category_string | split: "||" | uniq %}
-
-    {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
-
     <section class="archive-season">
 
       <h2>{{ season }}</h2>
 
+      {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
+
       {% for category in category_order %}
 
-        {% if categories contains category %}
+        {% assign category_has_posts = false %}
+
+        {% for post in season_posts %}
+          {% assign post_category = post.categories | join: "/" %}
+          {% if post_category == category %}
+            {% assign category_has_posts = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if category_has_posts %}
 
           {% case category %}
             {% when "editorial" %}
@@ -61,7 +61,6 @@ sidebar: archive-list
                 {% assign post_category = post.categories | join: "/" %}
 
                 {% if post_category == category %}
-
                   <li>
                     <a href="{{ post.url | relative_url }}">
                       {{ post.title }}
@@ -73,7 +72,6 @@ sidebar: archive-list
                       </span>
                     {% endif %}
                   </li>
-
                 {% endif %}
 
               {% endfor %}

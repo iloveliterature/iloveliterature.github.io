@@ -20,7 +20,13 @@
 
   {%- include views/header.html -%}
 
-  {% include sidebar.html %}
+{% unless page.url == '/' %}
+<button class="btn-search" title="search">
+  <i class="fa fa-search"></i>
+</button>
+{% endunless %}
+
+{% include sidebar.html %}
 
   {%- include views/banner.html -%}
 

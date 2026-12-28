@@ -54,22 +54,113 @@
   </div>
 </div>
 
+
+<!-- =================================
+     LEFT ARCHIVE SIDEBAR
+================================= -->
+
+<button id="archive-sidebar-toggle"
+        type="button"
+        aria-controls="archive-sidebar"
+        aria-expanded="false">
+  ARCHIVE
+</button>
+
+<div id="archive-sidebar-backdrop"></div>
+
+<aside id="archive-sidebar" aria-hidden="true">
+
+  <button id="archive-sidebar-close"
+          type="button"
+          aria-label="Close archive">
+    ×
+  </button>
+
+  <div class="archive-sidebar-inner">
+
+    <p class="archive-label">LITERARY ARCHIVE</p>
+
+    <h2>2026년 겨울</h2>
+
+    <section class="archive-section">
+
+      <h3>EDITORIAL</h3>
+
+      {% assign p = site.posts | where: "title", "겨울에 하는 말들" | first %}
+      {% if p %}
+      <a href="{{ p.url | relative_url }}">겨울에 하는 말들</a>
+      {% endif %}
+
+    </section>
+
+
+    <section class="archive-section">
+
+      <h3>BOOK REVIEW</h3>
+
+      {% assign p = site.posts | where: "title", "겨울통" | first %}
+      {% if p %}
+      <a href="{{ p.url | relative_url }}">
+        겨울통
+        <span>정용준 · 은행나무</span>
+      </a>
+      {% endif %}
+
+      {% assign p = site.posts | where: "title", "느리게 가는 마음" | first %}
+      {% if p %}
+      <a href="{{ p.url | relative_url }}">
+        느리게 가는 마음
+        <span>윤성희 · 창비</span>
+      </a>
+      {% endif %}
+
+    </section>
+
+
+    <section class="archive-section">
+
+      <h3>짧은 비평</h3>
+
+      {% assign p = site.posts | where: "title", "비평글 제목 1" | first %}
+      {% if p %}
+      <a href="{{ p.url | relative_url }}">비평글 제목 1</a>
+      {% endif %}
+
+    </section>
+
+
+    <section class="archive-section">
+
+      <h3>창작 노트</h3>
+
+      {% assign p = site.posts | where: "title", "창작 노트 제목 1" | first %}
+      {% if p %}
+      <a href="{{ p.url | relative_url }}">창작 노트 제목 1</a>
+      {% endif %}
+
+    </section>
+
+  </div>
+</aside>
+
+
 <style>
+
 /* =================================
    Floating menu wrapper
 ================================= */
 
 #floating-literature-menu {
   position: fixed;
-    top: 26px;
-    right: 76px;
-    left: auto;
-    transform: none;
-    z-index: 2147483647;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 54px;
+  top: 26px;
+  right: 76px;
+  left: auto;
+  transform: none;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 54px;
 }
 
 #floating-controls {
@@ -85,6 +176,7 @@
   font-family: 'Noto Serif KR', serif;
   cursor: pointer;
 }
+
 
 /* =================================
    Back button
@@ -106,6 +198,7 @@
   background: #38332E;
   color: #FFF;
 }
+
 
 /* =================================
    Menu button
@@ -141,6 +234,7 @@
 #floating-menu-btn[aria-expanded="true"] .menu-icon {
   transform: rotate(90deg);
 }
+
 
 /* =================================
    Menu panel
@@ -205,6 +299,7 @@
   font-size: 10px;
   color: #A69A8C;
 }
+
 
 /* =================================
    Reading tools
@@ -275,6 +370,7 @@
   line-height: 1.4;
 }
 
+
 /* =================================
    Mobile controls toggle
 ================================= */
@@ -329,16 +425,182 @@
   {% endif %}
 }
 
+
+/* =================================
+   LEFT ARCHIVE SIDEBAR
+================================= */
+
+#archive-sidebar-toggle {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 2147483645;
+  padding: 16px 9px;
+  border: 1px solid #D8D0C5;
+  border-left: 0;
+  background: #F7F4EE;
+  color: #55483D;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+
+#archive-sidebar-toggle:hover {
+  background: #55483D;
+  color: #F7F4EE;
+}
+
+#archive-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: min(390px, 88vw);
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #F7F4EE;
+  color: #302820;
+  border-right: 1px solid #DED6CA;
+  transform: translateX(-101%);
+  transition: transform .4s cubic-bezier(.22,.61,.36,1);
+}
+
+#archive-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.archive-sidebar-inner {
+  padding: 76px 42px 55px;
+}
+
+#archive-sidebar-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  border: 0;
+  background: none;
+  color: #55483D;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 30px;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.archive-label {
+  margin-bottom: 18px;
+  color: #9B8976;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.archive-sidebar-inner h2 {
+  margin: 0 0 48px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #D8D0C5;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.archive-section {
+  margin-bottom: 38px;
+}
+
+.archive-section h3 {
+  margin-bottom: 17px;
+  color: #9B8976;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+}
+
+.archive-section a {
+  display: block;
+  margin: 0 0 14px;
+  color: #40362E;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+  line-height: 1.8;
+  transition: color .2s, padding-left .2s;
+}
+
+.archive-section a:hover {
+  color: #A17E5D;
+  padding-left: 5px;
+}
+
+.archive-section a span {
+  display: block;
+  color: #A99B8C;
+  font-size: 11px;
+}
+
+
+/* =================================
+   Archive backdrop
+================================= */
+
+#archive-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: rgba(30, 25, 20, .28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s, visibility .35s;
+}
+
+#archive-sidebar-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+/* =================================
+   Archive mobile
+================================= */
+
+@media (max-width: 768px) {
+
+  #archive-sidebar-toggle {
+    padding: 13px 7px;
+    font-size: 9px;
+  }
+
+  .archive-sidebar-inner {
+    padding: 70px 28px 40px;
+  }
+
+}
+
+
 /* =================================
    Print
 ================================= */
 
 @media print {
-  #floating-literature-menu {
+  #floating-literature-menu,
+  #archive-sidebar-toggle,
+  #archive-sidebar,
+  #archive-sidebar-backdrop {
     display: none !important;
   }
 }
+
 </style>
+
 
 <script>
 (function () {
@@ -716,7 +978,51 @@
     initFloatingMenu();
   }
 })();
+
+
+/* =================================
+   Archive sidebar interaction
+================================= */
+
+(function () {
+
+  const toggle = document.getElementById("archive-sidebar-toggle");
+  const sidebar = document.getElementById("archive-sidebar");
+  const close = document.getElementById("archive-sidebar-close");
+  const backdrop = document.getElementById("archive-sidebar-backdrop");
+
+  if (!toggle || !sidebar || !close || !backdrop) return;
+
+  function openArchive() {
+    sidebar.classList.add("is-open");
+    backdrop.classList.add("is-open");
+
+    sidebar.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+  }
+
+  function closeArchive() {
+    sidebar.classList.remove("is-open");
+    backdrop.classList.remove("is-open");
+
+    sidebar.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
+  toggle.addEventListener("click", openArchive);
+  close.addEventListener("click", closeArchive);
+  backdrop.addEventListener("click", closeArchive);
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeArchive();
+    }
+  });
+
+})();
+
 </script>
+
 
 {% if page.layout == 'post2' %}
 <style>

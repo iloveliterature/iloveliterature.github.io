@@ -948,3 +948,8 @@ html[data-scroll-status="bottom"] .site-header::after {
   display: none !important;
   box-shadow: none !important;
 }
+
+/* Remove banner shadow */
+.page-banner {
+  box-shadow: none !important;
+}

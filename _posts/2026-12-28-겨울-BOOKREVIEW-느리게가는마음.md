@@ -2,7 +2,7 @@
 layout: post
 title: "느리게 가는 마음"
 author: 민선혜
-categories: BOOK REVIEW
+categories: BOOK/REVIEW
 subcategories: "2026년 겨울"
 banner:
   image: https://raw.githubusercontent.com/iloveliterature/iloveliterature.github.io/refs/heads/master/assets/images/banners/home.jpeg

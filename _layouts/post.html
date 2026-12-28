@@ -1,7 +1,5 @@
 ---
-layout: post
-title: "새와 더불어 문학-하기"
-author: 민선혜
+layout: framework
 banner:
 banner_html: post-header.html
 hidden: []
@@ -11,33 +9,6 @@ sidebar:
 
 <div class="post">
   <section>
-
-    <style>
-/* Post banner: normal scrolling */
-body:has(.post) .page-banner {
-  position: relative !important;
-  height: 50vh !important;
-  min-height: 50vh !important;
-  max-height: none !important;
-  transform: none !important;
-  transition: none !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
-}
-
-/* Disable scroll-dependent banner height */
-html[data-scroll-status] body:has(.post) .page-banner {
-  position: relative !important;
-  height: 50vh !important;
-  transform: none !important;
-}
-
-/* Remove bottom line */
-body:has(.post) .page-banner::after {
-  border: none !important;
-  box-shadow: none !important;
-}
-    </style>
 
     {%- assign name = 'banner' -%}
     {%- include functions.html func='get_value' -%}

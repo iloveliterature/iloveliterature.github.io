@@ -35,6 +35,8 @@ sidebar: archive-list
       <h2>{{ season }}</h2>
 
       {% for category in categories %}
+  {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
+  {% assign category_index = category_order | find_index: category %}
 
         {% case category %}
           {% when "editorial" %}

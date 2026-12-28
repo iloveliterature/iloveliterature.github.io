@@ -1,3 +1,4 @@
+
 ---
 layout: framework
 banner:
@@ -7,8 +8,35 @@ sidebar:
   - article-menu
 ---
 
-<div class="post">
+<div class="post post-banner-normal">
   <section>
+
+    <style>
+/* Post banner: normal scrolling */
+body:has(.post-banner-normal) .page-banner {
+  position: relative !important;
+  height: 50vh !important;
+  min-height: 50vh !important;
+  max-height: none !important;
+  transform: none !important;
+  transition: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* Disable scroll-dependent banner height */
+html[data-scroll-status] body:has(.post-banner-normal) .page-banner {
+  position: relative !important;
+  height: 50vh !important;
+  transform: none !important;
+}
+
+/* Remove bottom line */
+body:has(.post-banner-normal) .page-banner::after {
+  border: none !important;
+  box-shadow: none !important;
+}
+    </style>
 
     {%- assign name = 'banner' -%}
     {%- include functions.html func='get_value' -%}

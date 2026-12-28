@@ -2,7 +2,7 @@
 layout: post
 title: "문학과 비인간"
 author: 민선혜
-categories: BOOK REVIEW
+categories: SHORT CRITICISM
 subcategories: "2026년 겨울"
 banner:
   image: https://raw.githubusercontent.com/iloveliterature/iloveliterature.github.io/refs/heads/master/assets/images/banners/home.jpeg

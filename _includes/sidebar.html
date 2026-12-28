@@ -117,11 +117,11 @@
 
     <section class="archive-section">
 
-      <h3>짧은 비평</h3>
+      <h3>SHORT CRITICISM</h3>
 
-      {% assign p = site.posts | where: "title", "비평글 제목 1" | first %}
+      {% assign p = site.posts | where: "title", "문학과 비인간" | first %}
       {% if p %}
-      <a href="{{ p.url | relative_url }}">비평글 제목 1</a>
+      <a href="{{ p.url | relative_url }}">문학과 비인간</a>
       {% endif %}
 
     </section>
@@ -129,11 +129,11 @@
 
     <section class="archive-section">
 
-      <h3>창작 노트</h3>
+      <h3>REFLECTIONS IN WRITING</h3>
 
-      {% assign p = site.posts | where: "title", "창작 노트 제목 1" | first %}
+      {% assign p = site.posts | where: "title", "겨울 창작노트" | first %}
       {% if p %}
-      <a href="{{ p.url | relative_url }}">창작 노트 제목 1</a>
+      <a href="{{ p.url | relative_url }}">겨울을 떠올리며 글쓰기</a>
       {% endif %}
 
     </section>

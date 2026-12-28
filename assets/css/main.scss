@@ -952,4 +952,5 @@ html[data-scroll-status="bottom"] .site-header::after {
 /* Remove banner shadow */
 .page-banner {
   box-shadow: none !important;
+  border-bottom: none !important;
 }

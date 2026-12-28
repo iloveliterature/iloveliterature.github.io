@@ -3,16 +3,175 @@ layout: framework
 sidebar: archive-list
 ---
 
-{%- if site.posts.size > 0 -%}
+{%- assign all_posts = site.posts -%}
 
-  {% include functions.html func='log' level='debug' msg='Get datetimes value' %}
+{%- capture season_string -%}
+  {%- for post in all_posts -%}
+    {%- if post.subcategories != blank -%}
+      {{- post.subcategories -}}||
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 
-  {% assign filter = '%Y' %}
-  {% include functions.html func='get_datetimes' %}
-  {% assign datetimes = return %}
+{%- assign seasons = season_string | split: "||" | uniq -%}
 
-  {% assign keys = datetimes | reverse %}
-  {% assign field = 'date' %}
-  {% include views/segments.html %}
+<div class="all-archives">
 
-{%- endif -%}
+  <header class="archives-header">
+    <h1>ALL ARCHIVES</h1>
+  </header>
+
+  {% for season in seasons %}
+
+    {% assign season_posts = all_posts | where: "subcategories", season %}
+
+    {% capture category_string %}
+      {%- for post in season_posts -%}
+        {%- for category in post.categories -%}
+          {{- category -}}||
+        {%- endfor -%}
+      {%- endfor -%}
+    {% endcapture %}
+
+    {% assign categories = category_string | split: "||" | uniq %}
+
+    <section class="archive-season">
+
+      <h2>{{ season }}</h2>
+
+      {% for category in categories %}
+
+        {% assign category_posts = season_posts
+          | where_exp: "post", "post.categories contains category"
+        %}
+
+        {% if category_posts.size > 0 %}
+
+          <div class="archive-category">
+
+            <h3>{{ category | replace: "-", " " | upcase }}</h3>
+
+            <ul>
+              {% for post in category_posts %}
+
+                <li>
+                  <a href="{{ post.url | relative_url }}">
+                    {{ post.title }}
+                  </a>
+
+                  {% if post.author or post.publisher %}
+                    <span class="archive-meta">
+                      {% if post.author %}{{ post.author }}{% endif %}
+                      {% if post.author and post.publisher %} · {% endif %}
+                      {% if post.publisher %}{{ post.publisher }}{% endif %}
+                    </span>
+                  {% endif %}
+                </li>
+
+              {% endfor %}
+            </ul>
+
+          </div>
+
+        {% endif %}
+
+      {% endfor %}
+
+    </section>
+
+  {% endfor %}
+
+</div>
+
+<style>
+.all-archives {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 100px;
+  color: #302820;
+}
+
+.archives-header {
+  margin-bottom: 65px;
+}
+
+.archives-header h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.archive-season {
+  margin-bottom: 70px;
+}
+
+.archive-season h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 42px;
+}
+
+.archive-category {
+  margin-bottom: 38px;
+}
+
+.archive-category h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+.archive-category ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.archive-category li {
+  margin-bottom: 17px;
+  line-height: 1.8;
+}
+
+.archive-category a {
+  color: #302820;
+  text-decoration: none;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  transition: opacity .2s ease;
+}
+
+.archive-category a:hover {
+  opacity: .55;
+}
+
+.archive-meta {
+  display: block;
+  margin-top: 1px;
+  color: #91877b;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+
+@media (max-width: 768px) {
+  .all-archives {
+    padding: 24px 20px 80px;
+  }
+
+  .archives-header {
+    margin-bottom: 48px;
+  }
+
+  .archive-season h2 {
+    font-size: 22px;
+  }
+
+  .archive-category {
+    margin-bottom: 32px;
+  }
+}
+</style>

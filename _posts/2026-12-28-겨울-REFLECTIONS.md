@@ -2,7 +2,7 @@
 layout: post
 title: "겨울을 떠올리며 글쓰기"
 author: 민선혜
-categories: REFLECTIONS IN WRITING
+categories: REFLECTIONS/IN/WRITING
 subcategories: "2026년 겨울"
 banner:
   image: https://raw.githubusercontent.com/iloveliterature/iloveliterature.github.io/refs/heads/master/assets/images/banners/home.jpeg

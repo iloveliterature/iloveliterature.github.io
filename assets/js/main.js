@@ -1,4 +1,5 @@
 console.log("MY MAIN.JS IS RUNNING");
+
 // Fix DOM matches function
 if (!Element.prototype.matches) {
   Element.prototype.matches =
@@ -91,6 +92,10 @@ $(document).ready(function () {
     }, 300);
   });
 
+  
+});
+
+
 (function ($) {
   function initSearchOverlay() {
     var $button = $('.btn-search');
@@ -149,12 +154,12 @@ $(document).ready(function () {
       !$field.data('searchInitialized')
     ) {
       $field.simpleJekyllSearch({
-  jsonFile: '/search.json',
-  searchResults: '.search-wrapper .results',
-  searchResultsTitle: '<h4>검색 결과</h4>',
-  noResults: '<p>검색 결과가 없습니다.<br/><small>다른 검색어로 다시 시도해 보세요.</small></p>',
-  limit: 10
-});
+        jsonFile: '/search.json',
+        searchResults: '.search-wrapper .results',
+        searchResultsTitle: '<h4>검색 결과</h4>',
+        noResults: '<p>검색 결과가 없습니다.<br/><small>다른 검색어로 다시 시도해 보세요.</small></p>',
+        limit: 10
+      });
 
       $field.data('searchInitialized', true);
     }
@@ -162,6 +167,7 @@ $(document).ready(function () {
 
   $(initSearchOverlay);
 })(jQuery);
+
 
 document.addEventListener('DOMContentLoaded', function () {
   var btn = document.querySelector('.btn-search');
@@ -483,5 +489,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("resize", resize);
 });
-
-

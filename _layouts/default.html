@@ -7,7 +7,7 @@
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="{{ site.baseurl }}/assets/js/jekyll-search.jquery.js"></script>
 
-  <body class="{% if page.url == '/' %}page-home{% elsif page.url contains 'about' %}page-about{% endif %}">
+  <body class="{% if page.url == '/' %}page-home{% elsif page.url contains 'about' %}page-about{% elsif page.url contains 'archives' %}page-archives{% endif %}">
 
     <style>
   main.page-content,

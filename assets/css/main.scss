@@ -928,3 +928,23 @@ body.page-home .page-banner .wrapper {
   border-bottom: none !important;
   box-shadow: none !important;
 }
+
+
+/* Remove dark line during scroll */
+html[data-scroll-status="down"] .site-header,
+html[data-scroll-status="up"] .site-header,
+html[data-scroll-status="bottom"] .site-header {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+html[data-scroll-status="down"] .site-header::before,
+html[data-scroll-status="down"] .site-header::after,
+html[data-scroll-status="up"] .site-header::before,
+html[data-scroll-status="up"] .site-header::after,
+html[data-scroll-status="bottom"] .site-header::before,
+html[data-scroll-status="bottom"] .site-header::after {
+  display: none !important;
+  box-shadow: none !important;
+}

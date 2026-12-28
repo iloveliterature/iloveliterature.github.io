@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (distance < CONNECTION_DISTANCE) {
                     const opacity =
-                        (1 - distance / CONNECTION_DISTANCE) * 0.16;
+                        (1 - distance / CONNECTION_DISTANCE) * 0.25;
 
                     // Curved flowing lines
                     const mx = (a.x + b.x) / 2;

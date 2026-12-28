@@ -551,14 +551,7 @@
 ================================= */
 
 #archive-sidebar-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483646;
-  background: rgba(30, 25, 20, .28);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .35s, visibility .35s;
+  display: none;
 }
 
 #archive-sidebar-backdrop.is-open {
@@ -994,20 +987,16 @@
   if (!toggle || !sidebar || !close || !backdrop) return;
 
   function openArchive() {
-    sidebar.classList.add("is-open");
-    backdrop.classList.add("is-open");
+  sidebar.classList.add("is-open");
+  sidebar.setAttribute("aria-hidden", "false");
+  toggle.setAttribute("aria-expanded", "true");
+}
 
-    sidebar.setAttribute("aria-hidden", "false");
-    toggle.setAttribute("aria-expanded", "true");
-  }
-
-  function closeArchive() {
-    sidebar.classList.remove("is-open");
-    backdrop.classList.remove("is-open");
-
-    sidebar.setAttribute("aria-hidden", "true");
-    toggle.setAttribute("aria-expanded", "false");
-  }
+function closeArchive() {
+  sidebar.classList.remove("is-open");
+  sidebar.setAttribute("aria-hidden", "true");
+  toggle.setAttribute("aria-expanded", "false");
+}
 
   toggle.addEventListener("click", openArchive);
   close.addEventListener("click", closeArchive);

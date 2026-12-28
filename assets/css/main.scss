@@ -920,3 +920,11 @@ body.page-home .page-banner .wrapper {
     position: relative;
     z-index: 2;
 }
+
+/* Remove header bottom line and shadow */
+.site-header,
+.site-header::before,
+.site-header::after {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}

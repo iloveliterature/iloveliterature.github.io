@@ -30,22 +30,20 @@ sidebar: archive-list
 
     {% assign categories = category_string | split: "||" | uniq %}
 
-  {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
-{% assign sorted_categories = "" | split: "" %}
+    {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
+    {% assign sorted_categories = "" | split: "" %}
 
-{% for ordered_category in category_order %}
-  {% if categories contains ordered_category %}
-    {% assign sorted_categories = sorted_categories | push: ordered_category %}
-  {% endif %}
-{% endfor %}
-
-{% assign categories = sorted_categories %}
+    {% for ordered_category in category_order %}
+      {% if categories contains ordered_category %}
+        {% assign sorted_categories = sorted_categories | push: ordered_category %}
+      {% endif %}
+    {% endfor %}
 
     <section class="archive-season">
 
       <h2>{{ season }}</h2>
 
-      {% for category in categories %}
+      {% for category in sorted_categories %}
 
         {% case category %}
           {% when "editorial" %}
@@ -56,8 +54,6 @@ sidebar: archive-list
             {% assign category_label = "SHORT CRITICISM" %}
           {% when "reflections/in/writing" %}
             {% assign category_label = "REFLECTIONS IN WRITING" %}
-          {% else %}
-            {% assign category_label = category | replace: "/", " " | upcase %}
         {% endcase %}
 
         <div class="archive-category">

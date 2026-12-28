@@ -134,6 +134,11 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
   color: #555;       /* 호버 시 아이콘 색상 변경 */
 }
 
+body:not(.page-home) .btn-search {
+  top: 30px !important;
+  right: 106px !important;
+}
+
 .overlay-form.active {
     top: 0;
     left: 0;

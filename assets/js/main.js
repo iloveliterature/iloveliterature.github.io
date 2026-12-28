@@ -276,8 +276,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const ctx = canvas.getContext("2d");
 
     const literaryWords = [
-        "문학", "돌봄", "소설", "시",
-        "젠더", "읽기", "쓰기", "질문"
+        "문학", "돌봄", "소설", "시", "인물",
+        "젠더", "읽기", "쓰기", "질문", "언어"
+        "사건", "광장", "기록", "여성", "연결"
+        "균열", "세계", "노동", "사회", "독해"
     ];
 
     const mouse = {
@@ -308,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function () {
             vx: (Math.random() - 0.5) * 0.35,
             vy: (Math.random() - 0.5) * 0.35,
 
-            size: Math.random() * 13 + 11,
+            size: Math.random() * 10 + 9,
             opacity: Math.random() * 0.30 + 0.35,
 
             rotation: (Math.random() - 0.5) * 0.25,

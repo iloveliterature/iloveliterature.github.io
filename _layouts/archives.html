@@ -29,58 +29,55 @@ sidebar: archive-list
     {%- endcapture %}
 
     {% assign categories = category_string | split: "||" | uniq %}
-    {% assign category_order = "editorial|book/review|short/criticism|reflections/in/writing" | split: "|" %}
 
     <section class="archive-season">
 
       <h2>{{ season }}</h2>
 
-      {% for category in category_order %}
+      {% for category in categories %}
 
-        {% if categories contains category %}
+        {% case category %}
+          {% when "editorial" %}
+            {% assign category_label = "EDITORIAL" %}
+          {% when "book/review" %}
+            {% assign category_label = "BOOK REVIEW" %}
+          {% when "short/criticism" %}
+            {% assign category_label = "SHORT CRITICISM" %}
+          {% when "reflections/in/writing" %}
+            {% assign category_label = "REFLECTIONS IN WRITING" %}
+          {% else %}
+            {% assign category_label = category | replace: "/", " " | upcase %}
+        {% endcase %}
 
-          {% case category %}
-            {% when "editorial" %}
-              {% assign category_label = "EDITORIAL" %}
-            {% when "book/review" %}
-              {% assign category_label = "BOOK REVIEW" %}
-            {% when "short/criticism" %}
-              {% assign category_label = "SHORT CRITICISM" %}
-            {% when "reflections/in/writing" %}
-              {% assign category_label = "REFLECTIONS IN WRITING" %}
-          {% endcase %}
+        <div class="archive-category">
 
-          <div class="archive-category">
+          <h3>{{ category_label }}</h3>
 
-            <h3>{{ category_label }}</h3>
+          <ul>
+            {% for post in season_posts %}
 
-            <ul>
-              {% for post in season_posts %}
+              {% assign post_category = post.categories | join: "/" %}
 
-                {% assign post_category = post.categories | join: "/" %}
+              {% if post_category == category %}
 
-                {% if post_category == category %}
+                <li>
+                  <a href="{{ post.url | relative_url }}">
+                    {{ post.title }}
+                  </a>
 
-                  <li>
-                    <a href="{{ post.url | relative_url }}">
-                      {{ post.title }}
-                    </a>
+                  {% if post.author %}
+                    <span class="archive-meta">
+                      {{ post.author }}
+                    </span>
+                  {% endif %}
+                </li>
 
-                    {% if post.author %}
-                      <span class="archive-meta">
-                        {{ post.author }}
-                      </span>
-                    {% endif %}
-                  </li>
+              {% endif %}
 
-                {% endif %}
+            {% endfor %}
+          </ul>
 
-              {% endfor %}
-            </ul>
-
-          </div>
-
-        {% endif %}
+        </div>
 
       {% endfor %}
 

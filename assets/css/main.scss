@@ -112,10 +112,11 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
 }
 
 .btn-search {
-  position: fixed;
-  top: 23px;
-  right: 92px;
-  float: none;
+  position: fixed !important;
+  top: 26px !important;
+  right: 96px !important;
+  left: auto !important;
+  float: none !important;
   background: none;
   border: none;
   padding: 5px;

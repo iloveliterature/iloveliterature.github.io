@@ -962,16 +962,14 @@ html[data-scroll-status="bottom"] .site-header::after {
 }
 
 @media (max-width: 768px) {
-  #archive-list,
-  .archive-list {
-    top: 0 !important;
-    bottom: 80px !important;
-    height: auto !important;
-    max-height: none !important;
+  #archive-sidebar {
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    bottom: 0 !important;
     overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
-    padding-bottom: 20px !important;
+    padding-bottom: env(safe-area-inset-bottom) !important;
   }
 }
 

@@ -23,6 +23,8 @@ tags: [문학]
 </div>
 <br>
 
+겨울에 쓰는 마음과 겨울에 읽는 마음.<br>
+
 <blockquote style="
   border-left: 4px solid #ccc; 
   padding-left: 24px; 

@@ -8,12 +8,12 @@ sidebar:
   - article-menu
 ---
 
-<div class="post post-banner-normal">
+<div class="post">
   <section>
 
     <style>
 /* Post banner: normal scrolling */
-body:has(.post-banner-normal) .page-banner {
+body:has(.post) .page-banner {
   position: relative !important;
   height: 50vh !important;
   min-height: 50vh !important;
@@ -25,14 +25,14 @@ body:has(.post-banner-normal) .page-banner {
 }
 
 /* Disable scroll-dependent banner height */
-html[data-scroll-status] body:has(.post-banner-normal) .page-banner {
+html[data-scroll-status] body:has(.post) .page-banner {
   position: relative !important;
   height: 50vh !important;
   transform: none !important;
 }
 
 /* Remove bottom line */
-body:has(.post-banner-normal) .page-banner::after {
+body:has(.post) .page-banner::after {
   border: none !important;
   box-shadow: none !important;
 }

@@ -956,3 +956,7 @@ html[data-scroll-status="bottom"] .site-header::after {
   box-shadow: none !important;
   border-bottom: none !important;
 }
+
+body.page-home .site-footer {
+    display: none !important;
+}

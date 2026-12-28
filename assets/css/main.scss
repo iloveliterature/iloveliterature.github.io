@@ -147,28 +147,32 @@ body:not(.page-home) .btn-search {
 }
 
 .search-wrapper .results li {
-  display: flex;
-  align-items: center;
+  display: block !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
 }
 
 .search-wrapper .results li .meta-info {
-  margin-left: auto;  /* 오른쪽으로 밀기 */
+  display: block;
+  margin-left: 0;
+  margin-top: 4px;
   font-size: 0.9em;
   color: #fff;
-    text-overflow: ellipsis; /* 넘칠 경우 "..."으로 표시 */
+  text-overflow: ellipsis;
 }
 
 .search-wrapper .results li .author {
-  margin-right: 2px; /* 작가 이름과 날짜 사이의 여백 */
+  margin-right: 2px;
 }
 
 .search-wrapper .results li time {
-  display: inline-block; /* 보이게 하도록 display 속성 설정 */
-  visibility: visible  !important;   /* 숨겨지지 않도록 */
-  overflow: visible  !important; 
-  font-size: 0.7rem ;  /* 크기를 적당히 설정 */
-  color: #fff ;  /* 글자색을 검정색으로 설정 */
-  
+  display: inline-block;
+  visibility: visible !important;
+  overflow: visible !important;
+  font-size: 0.7rem;
+  color: #fff;
 }
 
 @media (max-width: 768px) {

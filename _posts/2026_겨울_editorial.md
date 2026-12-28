@@ -1,5 +1,5 @@
 ---
-layout: post2
+layout: post
 title: "겨울에 하는 말들"
 author: 민선혜
 categories: Editorial

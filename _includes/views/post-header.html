@@ -13,7 +13,7 @@
     {%- endif -%}
 
     {%- if page.categories -%}
-    {% assign category = page.categories | first %}
+    {% assign category = page.categories | first | replace: "/", " " %}
     <span class="post-categories left-vsplit"><i class='fa fa-book'></i> {{ category }}</span>
     {%- endif -%}
 

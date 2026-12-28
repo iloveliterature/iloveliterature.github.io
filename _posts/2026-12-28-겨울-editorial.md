@@ -2,7 +2,7 @@
 layout: post
 title: "겨울에 하는 말들"
 author: 민선혜
-categories: Editorial
+categories: EDITORIAL
 subcategories: "2026년 겨울"
 banner:
   image: https://raw.githubusercontent.com/iloveliterature/iloveliterature.github.io/refs/heads/master/assets/images/banners/home.jpeg

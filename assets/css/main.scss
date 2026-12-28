@@ -964,13 +964,12 @@ html[data-scroll-status="bottom"] .site-header::after {
 @media (max-width: 768px) {
   #archive-list,
   .archive-list {
-    height: 100vh !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
-    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    padding-bottom: 90px !important;
   }
 }
 

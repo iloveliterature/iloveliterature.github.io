@@ -14,27 +14,14 @@ excerpt_image: https://raw.githubusercontent.com/iloveliterature/iloveliterature
 tags: [문학]
 ---
 
-<div style="max-width: 700px; margin: 0 auto;">
-  <p style=
-    "margin: 0; 
-    text-align: left;
-    line-height: 1.8; /* 줄 간격 */
-    letter-spacing: 0.05em; /* 자간 */
-    font-family: 'Noto Serif KR', sans-serif;
-    font-size: 18px
-    "><strong>겨울에 하는 말들</strong></p>
-  <br>
-  <p style=
-    "margin: 0; 
-    text-align: right;
-    line-height: 1.8; /* 줄 간격 */
-    letter-spacing: 0.05em; /* 자간 */
-    font-family: 'Noto Serif KR', sans-serif;
-    font-size: 18px
-    ">민선혜</p>
+<div style="display: flex; ">
+  <span style="text-align: left;"><strong>겨울에 하는 말들</strong></span>
 </div>
-
-<br> <br>
+<br>
+<div style="display: flex; justify-content: flex-end;">
+  <span>민선혜</span>
+</div>
+<br>
 
 <blockquote style="
   border-left: 4px solid #ccc; 
